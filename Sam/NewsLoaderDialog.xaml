@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window x:Class="Sam.NewsLoaderDialog" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:cs="clr-namespace:Sam.CustomStyles" xmlns:controls="clr-namespace:Sam.Controls" xmlns:local="clr-namespace:Sam" cs:CustomWindowSettings.UseTitleColor="True" cs:CustomWindowSettings.TitleColor="#bfd730" Height="500" Width="800" WindowStartupLocation="CenterOwner" Style="{StaticResource cwWindowStyle}" ResizeMode="NoResize" Foreground="#FFFFFFFF" Title="NEWS LOADER" cs:CustomWindowSettings.AllowMaximize="False" cs:CustomWindowSettings.AllowMinimize="True" cs:CustomWindowSettings.AllowResize="False" cs:CustomWindowSettings.StandardCaption="True" cs:CustomWindowSettings.StandardIcon="True" cs:CustomWindowSettings.TitleHeight="38" FontSize="14" Icon="/Sam;component/Resources/Images/AppIcon.ico" Loaded="Window_Loaded" Closing="Window_Closing">
+  <Grid Background="{StaticResource cwWindowTitleBackground}">
+    <FrameworkElement.Resources>
+      <ResourceDictionary>
+        <ResourceDictionary.MergedDictionaries>
+          <ResourceDictionary Source="/Sam;component/CustomStyles/GroupBoxStyles.xaml" />
+          <ResourceDictionary Source="/Sam;component/CustomStyles/TextBoxStyles.xaml" />
+          <ResourceDictionary Source="/Sam;component/CustomStyles/CheckBoxStyles.xaml" />
+          <ResourceDictionary Source="/Sam;component/CustomStyles/ButtonStyles.xaml" />
+          <ResourceDictionary Source="/Sam;component/CustomStyles/DataGridStyles.xaml" />
+          <ResourceDictionary Source="/Sam;component/CustomStyles/ComboBoxStyles.xaml" />
+        </ResourceDictionary.MergedDictionaries>
+        <Style x:Key="{x:Type TextBox}" TargetType="{x:Type TextBox}" BasedOn="{StaticResource EditorTextBox}" />
+        <Style x:Key="{x:Type CheckBox}" TargetType="{x:Type CheckBox}" BasedOn="{StaticResource StandardCheckBox}" />
+        <Style x:Key="{x:Type controls:IntegerTextBox}" TargetType="{x:Type controls:IntegerTextBox}" BasedOn="{StaticResource EditorTextBox}" />
+        <Style x:Key="{x:Type Button}" TargetType="{x:Type Button}" BasedOn="{StaticResource myGreenThinButton}" />
+        <Style x:Key="{x:Type GroupBox}" TargetType="{x:Type GroupBox}" BasedOn="{StaticResource StandardGroupBox}" />
+        <Style x:Key="{x:Type ComboBox}" TargetType="{x:Type ComboBox}" BasedOn="{StaticResource LightComboBox}" />
+      </ResourceDictionary>
+    </FrameworkElement.Resources>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition />
+      <RowDefinition Height="48" />
+    </Grid.RowDefinitions>
+    <StackPanel Orientation="Horizontal" Margin="2">
+      <CheckBox Name="cbHigh" VerticalAlignment="Center">High</CheckBox>
+      <CheckBox Name="cbMedium" Margin="5,0,0,0" VerticalAlignment="Center">Medium</CheckBox>
+      <CheckBox Name="cbLow" Margin="5,0,0,0" VerticalAlignment="Center">Low</CheckBox>
+    </StackPanel>
+    <StackPanel Orientation="Horizontal" Margin="2" Grid.Row="1">
+      <CheckBox Name="cbAud" VerticalAlignment="Center">AUD</CheckBox>
+      <CheckBox Name="cbCad" Margin="5,0,0,0" VerticalAlignment="Center">CAD</CheckBox>
+      <CheckBox Name="cbChf" Margin="5,0,0,0" VerticalAlignment="Center">CHF</CheckBox>
+      <CheckBox Name="cbCny" Margin="5,0,0,0" VerticalAlignment="Center">CNY</CheckBox>
+      <CheckBox Name="cbEur" Margin="5,0,0,0" VerticalAlignment="Center">EUR</CheckBox>
+      <CheckBox Name="cbGbp" Margin="5,0,0,0" VerticalAlignment="Center">GBP</CheckBox>
+      <CheckBox Name="cbJpy" Margin="5,0,0,0" VerticalAlignment="Center">JPY</CheckBox>
+      <CheckBox Name="cbNzd" Margin="5,0,0,0" VerticalAlignment="Center">NZD</CheckBox>
+      <CheckBox Name="cbUsd" Margin="5,0,0,0" VerticalAlignment="Center">USD</CheckBox>
+    </StackPanel>
+    <Button Name="buRefresh" Style="{StaticResource myGreenThinButton}" Grid.Row="0" Grid.RowSpan="2" Margin="2" HorizontalAlignment="Right" VerticalAlignment="Center" Click="Refresh_Click">Refresh</Button>
+    <DataGrid Name="dgNews" Grid.Row="3" Style="{StaticResource StandardDataGrid}" AutoGenerateColumns="False" CanUserAddRows="False" CanUserReorderColumns="False" IsReadOnly="False" CanUserSortColumns="False" CanUserResizeRows="False">
+      <DataGrid.Columns>
+        <DataGridTextColumn Header="DayOfWeek" Binding="{Binding UtcTime.DayOfWeek}" />
+        <DataGridTextColumn Header="Time(GMT)" Binding="{Binding UtcTime, StringFormat='{}{0:dd.MM.yyyy HH:mm}'}" />
+        <DataGridTextColumn Header="Title" Binding="{Binding Title}" />
+        <DataGridTextColumn Header="Currency" Binding="{Binding Currency}" />
+        <DataGridTextColumn Header="Impact" Binding="{Binding Impact}" />
+      </DataGrid.Columns>
+    </DataGrid>
+    <StackPanel Orientation="Horizontal" Grid.Row="4" VerticalAlignment="Center" HorizontalAlignment="Center">
+      <Button Name="buAccept" Style="{StaticResource myBlueButton}" MinWidth="80" IsDefault="True" Content="{DynamicResource locDlgAccept}" Click="BuAccept_Click" />
+      <Button Name="buCancel" Style="{StaticResource myRedButton}" MinWidth="80" Margin="5,0,0,0" IsCancel="True" Content="{DynamicResource locDlgCancel}" Click="BuCancel_Click" />
+    </StackPanel>
+    <local:CircularProgressBar x:Name="busyIndicator" Visibility="Hidden" Grid.RowSpan="4" />
+  </Grid>
+</Window>

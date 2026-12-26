@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window x:Class="Sam.PriceMarker" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:local="clr-namespace:Sam" Background="#00FFFFFF" Title="MarkerWindow" Height="60" Width="30" WindowStyle="None" ResizeMode="NoResize" ShowInTaskbar="False" AllowsTransparency="True" ShowActivated="False" Topmost="True" IsHitTestVisible="False">
+  <Grid Name="grid" Background="#00FFFFFF" Opacity="0.75">
+    <Rectangle Name="rect" Fill="#00FFFFFF" StrokeThickness="1" Stroke="#FF008000" />
+    <TextBlock Name="text" VerticalAlignment="Center" HorizontalAlignment="Center" FontWeight="Bold">text</TextBlock>
+  </Grid>
+</Window>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window x:Class="Sam.Login" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:cs="clr-namespace:Sam.CustomStyles" Height="357" Width="633" WindowStartupLocation="CenterScreen" Style="{StaticResource cwWindowStyle}" ResizeMode="CanMinimize" cs:CustomWindowSettings.AllowMaximize="False" cs:CustomWindowSettings.AllowMinimize="True" cs:CustomWindowSettings.AllowResize="False" cs:CustomWindowSettings.StandardCaption="False" cs:CustomWindowSettings.StandardIcon="False" cs:CustomWindowSettings.TitleHeight="48" Icon="/Sam;component/Resources/Images/AppIcon.ico" Title="{DynamicResource locTitle}" xmlns:Sam="clr-namespace:Sam" MouseLeftButtonDown="Window_MouseLeftButtonDown" Loaded="Window_Loaded" Closing="Window_Closing">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/Sam;component/CustomStyles/LoginStyles.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid>
+    <Button Name="buttonHome" Style="{StaticResource myHomeButton}" Width="32" Height="32" HorizontalAlignment="Right" VerticalAlignment="Top" WindowChrome.IsHitTestVisibleInChrome="True" Cursor="Hand" Margin="0,-47,58,0" Click="ButtonHome_Click" />
+    <TextBlock Name="update" Foreground="#b6d800" FontSize="16" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,-14,3,0" Text="{DynamicResource locVersionTime}" />
+    <TextBlock Name="textBlockVersionDisplay" FontSize="9" Foreground="#aae" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,7,3,0" Text="Version build" />
+    <Grid HorizontalAlignment="Left" VerticalAlignment="Top" Margin="200,24,0,0">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="Auto" />
+        <ColumnDefinition Width="2" />
+        <ColumnDefinition Width="Auto" />
+      </Grid.ColumnDefinitions>
+      <ToggleButton Name="buEng" Grid.Column="0" Style="{StaticResource myEngButton}" WindowChrome.IsHitTestVisibleInChrome="True" Width="48" Height="28" Cursor="Hand" Click="ButtonLanguageEnglish_Click" />
+      <ToggleButton Name="buChi" Grid.Column="2" Style="{StaticResource myChiButton}" WindowChrome.IsHitTestVisibleInChrome="True" Width="48" Height="28" Cursor="Hand" Click="ButtonLanguageChina_Click" />
+    </Grid>
+    <TextBox Name="userName" Style="{StaticResource redRadialText}" Width="280" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="18,56,0,0" />
+    <Button Name="buttonLogin" Style="{StaticResource blueRadialButton}" Width="280" IsDefault="True" HorizontalAlignment="Left" VerticalAlignment="Top" HorizontalContentAlignment="Center" Margin="18,96,0,0" Content="{DynamicResource locLoginLogin}" Click="ButtonLogin_Click" />
+    <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="18,135,0,0">
+      <CheckBox Name="checkedAgreed" Style="{StaticResource LightCheckBox}" FontSize="11" Foreground="#FFADD8E6" VerticalAlignment="Center" Content="{DynamicResource locAgreeText}" />
+      <TextBlock Text="{DynamicResource locAgreementLink}" FontSize="11" Foreground="#FFADD8E6" TextDecorations="Underline" Margin="4,0,0,0" VerticalAlignment="Center" Cursor="Hand" MouseLeftButtonUp="Agreement_MouseLeftButtonUp" />
+    </StackPanel>
+    <Button Name="buttonChangeIp" Style="{StaticResource blueRadialButton}" Width="280" HorizontalAlignment="Left" VerticalAlignment="Top" HorizontalContentAlignment="Center" Margin="18,188,0,0" Content="{DynamicResource locChangeIp}" Click="ButtonChangeIp_Click" />
+  </Grid>
+</Window>

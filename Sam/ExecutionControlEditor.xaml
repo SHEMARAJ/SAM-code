@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window x:Class="Sam.ExecutionControlEditor" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:cs="clr-namespace:Sam.CustomStyles" Title="EXECUTION CONTROL" Style="{StaticResource cwWindowStyle}" ResizeMode="NoResize" Foreground="#FFFFFFFF" cs:CustomWindowSettings.AllowMaximize="False" cs:CustomWindowSettings.AllowMinimize="False" cs:CustomWindowSettings.AllowResize="False" cs:CustomWindowSettings.StandardCaption="False" cs:CustomWindowSettings.StandardIcon="False" cs:CustomWindowSettings.TitleHeight="32" Height="370" Width="400" FontFamily="Arial" WindowStartupLocation="CenterScreen" xmlns:Sam="clr-namespace:Sam" Loaded="Window_Loaded" Closing="Window_Closing">
+  <Grid Background="{StaticResource cwWindowTitleBackground}">
+    <FrameworkElement.Resources>
+      <ResourceDictionary>
+        <ResourceDictionary.MergedDictionaries>
+          <ResourceDictionary Source="/Sam;component/CustomStyles/TextBoxStyles.xaml" />
+          <ResourceDictionary Source="/Sam;component/CustomStyles/ComboBoxStyles.xaml" />
+          <ResourceDictionary Source="/Sam;component/CustomStyles/CheckBoxStyles.xaml" />
+        </ResourceDictionary.MergedDictionaries>
+        <Style x:Key="{x:Type TextBox}" TargetType="{x:Type TextBox}" BasedOn="{StaticResource EditorTextBox}" />
+        <Style x:Key="{x:Type ComboBox}" TargetType="{x:Type ComboBox}" BasedOn="{StaticResource LightComboBox}" />
+        <Style x:Key="{x:Type CheckBox}" TargetType="{x:Type CheckBox}" BasedOn="{StaticResource StandardCheckBox}" />
+      </ResourceDictionary>
+    </FrameworkElement.Resources>
+    <Image Height="32" Width="32" Source="/Sam;component/Resources/Images/appicon.ico" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="2,-32,0,0" />
+    <StackPanel Orientation="Horizontal" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="36,-24,0,0" Grid.ColumnSpan="2">
+      <TextBlock FontSize="16" Foreground="#FFFFFFFF" Text="EXECUTION CONTROL" />
+    </StackPanel>
+    <StackPanel Background="#00FFFFFF" VerticalAlignment="Center" Grid.ColumnSpan="2" Margin="15,0,15,30">
+      <CheckBox Name="cbEnabled">Enabled</CheckBox>
+      <TextBlock Name="lbFill" Text="Execution threshold(ms):" />
+      <TextBox Name="tbExecutionThreshold" />
+      <TextBlock Text="Max Executions Count AboveThreshold: " />
+      <TextBox Name="tbMaxExecutionsCount" />
+      <TextBlock Text="Max Consecutive Executions Count AboveThreshold: " />
+      <TextBox Name="tbMaxConsecutiveExecutionsCount" />
+      <CheckBox Name="cbExternalProvider">External Provider</CheckBox>
+      <ComboBox Name="comboProvider" VerticalAlignment="Center" />
+      <TextBlock>Symbol:</TextBlock>
+      <TextBox Name="tbExternalSymbol" />
+      <TextBlock>Lot:</TextBlock>
+      <TextBox Name="tbExternalLot" />
+      <TextBlock>Period(sec):</TextBlock>
+      <TextBox Name="tbExternalPeriod" />
+    </StackPanel>
+    <StackPanel VerticalAlignment="Bottom" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,10">
+      <Button Name="buOk" IsDefault="True" Width="80" VerticalAlignment="Bottom" Style="{StaticResource myBlueButton}" Grid.Column="1" Content="{DynamicResource locDlgAccept}" Click="BuOk_Click" />
+      <Button Name="buCancel" IsCancel="True" Width="80" VerticalAlignment="Bottom" Margin="10,0,0,0" Style="{StaticResource myBlueButton}" Grid.Column="1" Content="{DynamicResource locDlgCancel}" Click="BuCancel_Click" />
+    </StackPanel>
+  </Grid>
+</Window>

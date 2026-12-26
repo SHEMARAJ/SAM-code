@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UserControl x:Class="Sam.TradeSchedulerControl" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:controls="clr-namespace:Sam.Controls" xmlns:conv="clr-namespace:Sam.Converters" xmlns:Sam="clr-namespace:Sam" Loaded="UserControl_Loaded">
+  <Grid>
+    <FrameworkElement.Resources>
+      <ResourceDictionary>
+        <conv:TradingSchedulerConverter x:Key="tsc" />
+      </ResourceDictionary>
+    </FrameworkElement.Resources>
+    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+      <TextBlock Name="tbTitle" VerticalAlignment="Center">Scheduler:</TextBlock>
+      <TextBlock VerticalAlignment="Center" TextDecorations="Underline" Cursor="Hand" Margin="2,0,0,0" MouseLeftButtonUp="TextBlock_MouseLeftButtonUp">
+        <TextBlock.Text>
+          <MultiBinding Converter="{StaticResource tsc}">
+            <Binding Path="Scheduler.Name" />
+            <Binding Path="SchedulerAutoStart" />
+            <Binding Path="Scheduler.CurrentAction" />
+            <Binding Path="Scheduler.StrategyState" />
+          </MultiBinding>
+        </TextBlock.Text>
+      </TextBlock>
+    </StackPanel>
+  </Grid>
+</UserControl>

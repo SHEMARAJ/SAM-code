@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:system="clr-namespace:System;assembly=mscorlib">
+  <system1:String x:Key="locTitle" xmlns:system1="clr-namespace:System;assembly=System.Private.CoreLib">Westernpips Private 7</system1:String>
+  <String x:Key="locVersionTime" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">Update 9 Dec 2026</String>
+  <String x:Key="locLoginLogin" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">LOGIN TO WESTERNPIPS PRIVATE</String>
+  <String x:Key="locChangeIp" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">CHANGE MY IP LIST</String>
+  <String x:Key="locAgreeText" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">I have read and accept</String>
+  <String x:Key="locAgreementLink" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">the following user agreement</String>
+  <String x:Key="locLoginSentApplication" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">SEND APPLICATION</String>
+  <String x:Key="locLoginAbout" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">ABOUT SOFTWARE</String>
+  <String x:Key="locMessageMessage" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">MESSAGE</String>
+  <String x:Key="locMessageInformation" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">INFORMATION</String>
+  <String x:Key="locMessageError" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">ERROR</String>
+  <String x:Key="locMessageQuestion" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">QUESTION</String>
+  <String x:Key="locStopCloseTrades" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">Close this strategy’s open trades? Cancel leaves them open.</String>
+  <String x:Key="locOk" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">OK</String>
+  <String x:Key="locOptions" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">OPTIONS</String>
+  <String x:Key="locSmtpServer" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">SMTP Server</String>
+  <String x:Key="locSmtpPort" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">SMTP Port</String>
+  <String x:Key="locSmtpSender" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">SMTP Sender</String>
+  <String x:Key="locSmtpPassword" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">SMTP Password</String>
+  <String x:Key="locSmtpSSL" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">SMTP SSL</String>
+  <String x:Key="locSmtpRecipients" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">SMTP Recipients</String>
+  <String x:Key="locLoginError" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">Error while logging in</String>
+  <String x:Key="locSendApplicationError" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">Error while sending application</String>
+  <String x:Key="locApplicationAlreadySent" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">Application already sent</String>
+  <String x:Key="locLoginAppSent" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">Application sent</String>
+  <String x:Key="locLoginDaysLeft" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">day(s) left</String>
+  <String x:Key="locLoginLicenseExpired" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">License is expired</String>
+  <String x:Key="locLoginNotActive" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">Login still not active</String>
+  <String x:Key="locLoginSoftwareLocationChanged" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">Software location changed. Resend application?</String>
+  <String x:Key="locDashboard" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">DASHBOARD</String>
+  <String x:Key="locProcessors" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">PROCESSORS</String>
+  <String x:Key="locConnections" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">CONNECTIONS</String>
+  <String x:Key="locOrderTypeTitle" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">ORDER TYPE</String>
+  <String x:Key="locOrderTypeLabel" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">Order type:</String>
+  <String x:Key="locPendingDistanceLabel" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">Pending distance(pt):</String>
+  <String x:Key="locPendingLifetimeLabel" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">Pending lifetime(ms):</String>
+  <String x:Key="locOrderTypeMarket" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">Market</String>
+  <String x:Key="locOrderTypeLimit" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">Limit</String>
+  <String x:Key="locOrderTypeStop" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">Stop</String>
+  <String x:Key="locStart" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">START</String>
+  <String x:Key="locStop" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">STOP</String>
+  <String x:Key="locAddConnection" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">Add Connection</String>
+  <String x:Key="locRemoveConnection" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">Remove</String>
+  <String x:Key="locEditConnection" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">Edit</String>
+  <String x:Key="locMoveUp" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">Move up</String>
+  <String x:Key="locMoveDown" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">Move down</String>
+  <String x:Key="locInstallMT4EA" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">Install M4 EA</String>
+  <String x:Key="locInstallMT5EA" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">Install M5 EA</String>
+  <String x:Key="locInstallVcRedistX86" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">Install VC++ x86</String>
+  <String x:Key="locInstallVcRedistX64" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">Install VC++ x64</String>
+  <String x:Key="locName" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">Name</String>
+  <String x:Key="locId" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">Id</String>
+  <String x:Key="locType" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">Type</String>
+  <String x:Key="locLogin" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">Login</String>
+  <String x:Key="locPassword" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">Password</String>
+  <String x:Key="locPort" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">Port</String>
+  <String x:Key="locAccount" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">Account</String>
+  <String x:Key="locDemo" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">Demo</String>
+  <String x:Key="locServer" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">Server</String>
+  <String x:Key="locServerEx" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">Access point</String>
+  <String x:Key="locAnalyze" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">Analyze</String>
+  <String x:Key="locFastBid" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">Fast Bid</String>
+  <String x:Key="locFastAsk" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">Fast Ask</String>
+  <String x:Key="locFastTime" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">Fast Time</String>
+  <String x:Key="locFastLot" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">Fast Lot</String>
+  <String x:Key="locSlowBid" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">Slow Bid</String>
+  <String x:Key="locSlowAsk" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">Slow Ask</String>
+  <String x:Key="locSlowTime" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">Slow Time</String>
+  <String x:Key="locSlowLot" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">Slow Lot</String>
+  <String x:Key="locGapBuy" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">Gap Buy</String>
+  <String x:Key="locGapSell" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">Gap Sell</String>
+  <String x:Key="locTickChart" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">Tick Chart</String>
+  <String x:Key="locLastLogMessage" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">Last Log Message</String>
+  <String x:Key="locTraderName" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">Trader Name:</String>
+  <String x:Key="locDlgTest" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">Test</String>
+  <String x:Key="locDlgAccept" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">Accept</String>
+  <String x:Key="locDlgCancel" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">Cancel</String>
+  <String x:Key="locDlgConnection" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">CONNECTION</String>
+  <String x:Key="locDlgAddFolder" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">Add Folder</String>
+  <String x:Key="locDlgInstall" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">Install</String>
+  <String x:Key="locAlgoTitle1Leg" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">1LEG</String>
+  <String x:Key="locAlgoTitle2LegLock" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">2LEG LOCK</String>
+  <String x:Key="locAlgoTitle2LegSimple" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">2LEG SIMPLE</String>
+  <String x:Key="locAlgoTitleMultileg" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">MULTILEG</String>
+  <String x:Key="locAlgoCombo1Leg" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">One Leg</String>
+  <String x:Key="locAlgoCombo2LegLock" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">Two Leg Lock</String>
+  <String x:Key="locAlgoCombo2LegSimple" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">Two Leg Simple Hedge</String>
+  <String x:Key="locAlgoComboMultileg" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">Multi Leg Spread</String>
+  <String x:Key="locTabFastTitle" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">FAST</String>
+  <String x:Key="locTabSlowTitle" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">SLOW</String>
+  <String x:Key="locTabSlow1Title" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">SLOW1</String>
+  <String x:Key="locTabSlow2Title" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">SLOW2</String>
+  <String x:Key="locTabFast" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">Fast:</String>
+  <String x:Key="locTabSlow" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">Slow:</String>
+  <String x:Key="locTabSlow1" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">Slow1:</String>
+  <String x:Key="locTabSlow2" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">Slow2:</String>
+  <String x:Key="locTabProvider" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">Provider:</String>
+  <String x:Key="locDlgProvider" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">Provider</String>
+  <String x:Key="locTabSymbol" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">Symbol:</String>
+  <String x:Key="locTabDataFeedAnalyze" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">DATAFEED ANALYSE</String>
+  <String x:Key="locTabStrategyLog" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">LOG</String>
+  <String x:Key="locTabTrading" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">TRADING</String>
+  <String x:Key="locTabChart" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">CHART</String>
+  <String x:Key="locTabBid" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">Bid:</String>
+  <String x:Key="locTabAsk" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">Ask:</String>
+  <String x:Key="locTabTime" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">Time:</String>
+  <String x:Key="locTabBalance" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">Balance:</String>
+  <String x:Key="locTabLot" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">Lot:</String>
+  <String x:Key="locTabLot1" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">Lot1:</String>
+  <String x:Key="locTabLot2" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">Lot2:</String>
+  <String x:Key="locTabRiskPercent" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">Risk(%):</String>
+  <String x:Key="locTabRiskPercent1" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">Risk1(%):</String>
+  <String x:Key="locTabRiskPercent2" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">Risk2(%):</String>
+  <String x:Key="locTabLotFast" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">LotFast:</String>
+  <String x:Key="locTabLotSlow" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">LotSlow:</String>
+  <String x:Key="locTabGap" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">Gap:</String>
+  <String x:Key="locTabGap1" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">Gap1:</String>
+  <String x:Key="locTabGap2" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">Gap2:</String>
+  <String x:Key="locTabBuy" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">Buy:</String>
+  <String x:Key="locTabSell" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">Sell:</String>
+  <String x:Key="locTabProcess" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">Process</String>
+  <String x:Key="locTabLogCheck" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">Log</String>
+  <String x:Key="locTabChartCheck" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">Chart</String>
+  <String x:Key="locTabSaveCheck" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">Save</String>
+  <String x:Key="locTabEMailCheck" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">EMail</String>
+  <String x:Key="locTabSlippage" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">Slippage:</String>
+  <String x:Key="locTabPoint" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">Point:</String>
+  <String x:Key="locTabMagic" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">Magic:</String>
+  <String x:Key="locTabRiskDeposit" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">MaxDD(%):</String>
+  <String x:Key="locTabSleep" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">Sleep(ms):</String>
+  <String x:Key="locTabInput" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">Input</String>
+  <String x:Key="locTabAutoShift" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">AutoShift</String>
+  <String x:Key="locTabAverageSpread" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">AvgSpread</String>
+  <String x:Key="locTabSignalMode" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">SignalMode:</String>
+  <String x:Key="locTabComission" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">Commission:</String>
+  <String x:Key="locTabShiftBid" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">ShiftBid:</String>
+  <String x:Key="locTabShiftAsk" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">ShiftAsk:</String>
+  <String x:Key="locTabAutoSettings" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">AutoSettings</String>
+  <String x:Key="locTabMaxSpread" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">MaxSpread:</String>
+  <String x:Key="locTabMinSpreadSlow" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">MinSpreadSlow:</String>
+  <String x:Key="locTabMaxSpreadSlow" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">MaxSpreadSlow:</String>
+  <String x:Key="locTabStartTime" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">StartTime:</String>
+  <String x:Key="locTabStopTime" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">StopTime:</String>
+  <String x:Key="locTabOpen" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">Open</String>
+  <String x:Key="locTabMinLevelOpen" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">MinLevelOpen:</String>
+  <String x:Key="locTabMinGapForOpen" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">MinGapForOpen:</String>
+  <String x:Key="locTabMaxGapForOpen" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">MaxGapForOpen:</String>
+  <String x:Key="locTabMinFastCoef" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">MinFastCoef:</String>
+  <String x:Key="locTabFastCoefPeriod" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">FastCoefPeriod:</String>
+  <String x:Key="locTabClose" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">Close</String>
+  <String x:Key="locTabMinLevelClose" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">MinLevelClose:</String>
+  <String x:Key="locTabFixTP" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">FixTP:</String>
+  <String x:Key="locTabFixSL" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">FixSL:</String>
+  <String x:Key="locTabFixTrailing" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">Trailing</String>
+  <String x:Key="locTabFixTrailStop" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">FixTrailStop:</String>
+  <String x:Key="locTabFixTrailStart" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">FixTrailStart:</String>
+  <String x:Key="locStopMode" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">SLMode</String>
+  <String x:Key="locStopModePtIn" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">pt in</String>
+  <String x:Key="locStopModeMs" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">ms</String>
+  <String x:Key="locLockBuy" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">Buy Lock</String>
+  <String x:Key="locLockSell" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">Sell Lock</String>
+  <String x:Key="locLockFull" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">Full Lock</String>
+  <String x:Key="locLockType" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">Lock Type:</String>
+  <String x:Key="locTabMinOrderTime" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">MinOrderTime:</String>
+  <String x:Key="locTabCloseTimer" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">CloseTimer:</String>
+  <String x:Key="locTabOpenTimer" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">OpenTimer:</String>
+  <String x:Key="locTabFreezeTime" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">FreezeTime:</String>
+  <String x:Key="locTabMinOrderPoint" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">MinOrderPoint:</String>
+  <String x:Key="locTabControl" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">CONTROL</String>
+  <String x:Key="locTabAddBroker" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">Add Broker</String>
+  <String x:Key="locTabRemoveBroker" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">Remove Broker</String>
+  <String x:Key="locTabBrokers" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">BROKERS</String>
+  <String x:Key="locTabBrokerLot" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">lot(s)</String>
+  <String x:Key="locTabBrokerPoint" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">point(s)</String>
+  <String x:Key="locPrefix" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">Prefix:</String>
+  <String x:Key="locPostfix" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">Postfix:</String>
+  <String x:Key="locMinLot" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">MinLot:</String>
+  <String x:Key="locLotStep" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">LotStep:</String>
+  <String x:Key="locMultiOpenVolume" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">vol</String>
+  <String x:Key="locAddInstrument" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">Add Instrument</String>
+  <String x:Key="locAddInstrumentTitle" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">ADD INSTRUMENT</String>
+  <String x:Key="locFill" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">Fill:</String>
+  <String x:Key="locMinTPS" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">Minimum TPS:</String>
+  <String x:Key="locSMTPMessageError" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">Server, Port, Sender and Password are required.</String>
+  <String x:Key="locSMTPSent" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">Message sent.</String>
+  <String x:Key="locSearchBroker" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">Search broker</String>
+  <String x:Key="locSearch" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">Search</String>
+  <String x:Key="locFilterByName" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">Filter by name</String>
+  <String x:Key="locApplyFilter" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">APPLY FILTER</String>
+  <String x:Key="locAnalyzeM4" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">Analyze *.srv(*.ini)</String>
+  <String x:Key="locAnalyzeM5" xmlns="clr-namespace:System;assembly=System.Private.CoreLib">Analyze servers.dat</String>
+</ResourceDictionary>

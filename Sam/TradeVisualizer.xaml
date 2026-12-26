@@ -1,0 +1,268 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UserControl x:Class="Sam.TradeVisualizer" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:controls="clr-namespace:Sam.Controls" xmlns:local="clr-namespace:Sam" xmlns:vm="clr-namespace:Westernpips.WPF.Charts.Markets;assembly=Westernpips.WPF">
+  <Grid Name="rootGrid">
+    <TabControl Name="tabs" Style="{StaticResource myTabControl}" SelectionChanged="Tabs_SelectionChanged">
+      <TabItem Name="tiDiagnostics" Header="Diagnostics">
+        <Grid Background="{StaticResource cwWindowTitleBackground}">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="2*" />
+            <RowDefinition Height="24" />
+            <RowDefinition Height="*" />
+          </Grid.RowDefinitions>
+          <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+            <controls:DiagnosticsGrid x:Name="diagnosticsControl" FontFamily="Courier New" FontSize="12" />
+          </ScrollViewer>
+          <Grid Row="1">
+            <Rectangle Fill="#3f5555ff" />
+            <TextBlock VerticalAlignment="Center" HorizontalAlignment="Center" FontSize="16" FontFamily="Courier New" Foreground="#FFADD8E6">LOG</TextBlock>
+            <TextBlock VerticalAlignment="Center" Margin="5,0" Cursor="Hand" ToolTip="Copy to clipboard" HorizontalAlignment="Right" FontSize="12" FontFamily="Courier New" Foreground="#FFADD8E6" TextDecorations="Underline" MouseLeftButtonUp="TextBlock_MouseLeftButtonUp">COPY</TextBlock>
+          </Grid>
+          <ScrollViewer HorizontalScrollBarVisibility="Auto" Grid.Row="2" VerticalScrollBarVisibility="Auto">
+            <TextBlock Name="logControl" TextWrapping="Wrap" FontFamily="Courier New" FontSize="12" Margin="5" />
+          </ScrollViewer>
+        </Grid>
+      </TabItem>
+      <TabItem Name="tiChart" Header="Chart" Visibility="Collapsed">
+        <vm:ChartGroup Name="vmChart" Background="{StaticResource cwWindowTitleBackground}" Foreground="#FFFFFFFF" />
+      </TabItem>
+      <TabItem Name="tiOrders" Header="Orders" Visibility="Collapsed">
+        <Grid>
+          <Grid.RowDefinitions>
+            <RowDefinition />
+            <RowDefinition Height="Auto" />
+          </Grid.RowDefinitions>
+          <DataGrid Name="dgOrders" Grid.Row="0" ClipboardCopyMode="IncludeHeader" AutoGenerateColumns="False" BorderThickness="0" IsReadOnly="True" CanUserAddRows="False" CanUserDeleteRows="False" CanUserReorderColumns="False" CanUserResizeRows="False" MouseDoubleClick="DgOrders_MouseDoubleClick">
+            <DataGrid.RowStyle>
+              <Style TargetType="{x:Type DataGridRow}">
+                <Style.Triggers>
+                  <DataTrigger Value="{x:Type local:TradeVisualizerOrderSeparator}" Binding="{Binding}">
+                    <Setter Property="Background" Value="#2f5f9a" />
+                    <Setter Property="Height" Value="2" />
+                    <Setter Property="UIElement.IsHitTestVisible" Value="False" />
+                  </DataTrigger>
+                </Style.Triggers>
+              </Style>
+            </DataGrid.RowStyle>
+            <DataGrid.Columns>
+              <DataGridTextColumn Header="ConnectorNo" Binding="{Binding ConnectorNo}" />
+              <DataGridTextColumn Header="Symbol" Binding="{Binding Symbol}" />
+              <DataGridTextColumn Header="Side" Binding="{Binding Side}" />
+              <DataGridTextColumn Header="Volume" Binding="{Binding Volume}" />
+              <DataGridTextColumn Header="OpenReason" Binding="{Binding OpenReason}" />
+              <DataGridTextColumn Header="OpenPrice" Binding="{Binding OpenPrice}" />
+              <DataGridTextColumn Header="OpenTime" Binding="{Binding OpenTime, StringFormat='{}{0:HH:mm:ss.fff}'}" />
+              <DataGridTextColumn Header="OpenExecutionTimeMs" Binding="{Binding OpenExecutionTimeMs}" />
+              <DataGridTextColumn Header="OpenSlippagePt" Binding="{Binding OpenSlippagePt}" />
+              <DataGridTextColumn Header="OpenGap" Binding="{Binding OpenGapPt}" />
+              <DataGridTextColumn Header="CloseReason" Binding="{Binding CloseReason}" />
+              <DataGridTextColumn Header="ClosePrice" Binding="{Binding ClosePrice}" />
+              <DataGridTextColumn Header="CloseTime" Binding="{Binding CloseTime, StringFormat='{}{0:HH:mm:ss.fff}'}" />
+              <DataGridTextColumn Header="CloseExecutionTimeMs" Binding="{Binding CloseExecutionTimeMs}" />
+              <DataGridTextColumn Header="CloseSlippagePt" Binding="{Binding CloseSlippagePt}" />
+              <DataGridTextColumn Header="CloseGap" Binding="{Binding CloseGapPt}" />
+              <DataGridTextColumn Header="ProfitPt" Binding="{Binding ProfitPt}" />
+              <DataGridTextColumn Header="ProfitNormalized" Binding="{Binding ProfitPtNormalized, StringFormat=F2}" />
+              <DataGridTextColumn Header="CommissionPt" Binding="{Binding CommissionPt}" />
+              <DataGridTextColumn Header="SlotNo" Binding="{Binding SlotNo}" />
+            </DataGrid.Columns>
+          </DataGrid>
+          <ListBox Name="spOrdersSummary" Grid.Row="1" Background="#FFF0F8FF">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate>
+                <Grid>
+                  <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                  </Grid.RowDefinitions>
+                  <StackPanel Orientation="Horizontal">
+                    <TextBlock FontWeight="Bold" Text="{Binding Name}" />
+                  </StackPanel>
+                  <Grid Row="1">
+                    <FrameworkElement.Resources>
+                      <ResourceDictionary>
+                        <Style x:Key="{x:Type TextBlock}" TargetType="{x:Type TextBlock}">
+                          <Setter Property="Foreground" Value="#FF000000" />
+                        </Style>
+                      </ResourceDictionary>
+                    </FrameworkElement.Resources>
+                    <Grid.RowDefinitions>
+                      <RowDefinition Height="Auto" />
+                      <RowDefinition Height="Auto" />
+                      <RowDefinition Height="Auto" />
+                      <RowDefinition Height="Auto" />
+                      <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="Auto" />
+                      <ColumnDefinition Width="3" />
+                      <ColumnDefinition Width="Auto" />
+                      <ColumnDefinition Width="30" />
+                      <ColumnDefinition Width="Auto" />
+                      <ColumnDefinition Width="3" />
+                      <ColumnDefinition Width="Auto" />
+                      <ColumnDefinition Width="30" />
+                      <ColumnDefinition Width="Auto" />
+                      <ColumnDefinition Width="3" />
+                      <ColumnDefinition Width="Auto" />
+                      <ColumnDefinition Width="30" />
+                      <ColumnDefinition Width="Auto" />
+                      <ColumnDefinition Width="3" />
+                      <ColumnDefinition Width="Auto" />
+                      <ColumnDefinition Width="30" />
+                      <ColumnDefinition Width="Auto" />
+                      <ColumnDefinition Width="3" />
+                      <ColumnDefinition Width="Auto" />
+                      <ColumnDefinition Width="30" />
+                      <ColumnDefinition Width="Auto" />
+                      <ColumnDefinition Width="3" />
+                      <ColumnDefinition Width="Auto" />
+                      <ColumnDefinition Width="30" />
+                      <ColumnDefinition Width="Auto" />
+                      <ColumnDefinition Width="3" />
+                      <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <Rectangle Grid.Row="0" Grid.ColumnSpan="100" VerticalAlignment="Stretch" HorizontalAlignment="Stretch" Fill="#eee" />
+                    <Rectangle Grid.Row="2" Grid.ColumnSpan="100" VerticalAlignment="Stretch" HorizontalAlignment="Stretch" Fill="#eee" />
+                    <Rectangle Grid.Row="4" Grid.ColumnSpan="100" VerticalAlignment="Stretch" HorizontalAlignment="Stretch" Fill="#eee" />
+                    <TextBlock Grid.Row="0" Grid.Column="0" Foreground="#FF006400">Orders count:</TextBlock>
+                    <TextBlock Grid.Row="0" Grid.Column="2" Foreground="#FF006400" Text="{Binding OrdersCount}" />
+                    <TextBlock Grid.Row="0" Grid.Column="4">Profit(pt):</TextBlock>
+                    <TextBlock Grid.Row="0" Grid.Column="6" Text="{Binding ProfitPt, StringFormat=F2}" />
+                    <TextBlock Grid.Row="0" Grid.Column="8">Commission(pt):</TextBlock>
+                    <StackPanel Orientation="Horizontal" Grid.Row="0" Grid.Column="10">
+                      <TextBlock Text="{Binding CommissionPt, StringFormat=F2}" />
+                      <TextBlock Margin="3,0,0,0" Text="(" />
+                      <TextBlock Text="{Binding CommissionPercent, StringFormat=F2}" />
+                      <TextBlock Margin="3,0,0,0" Text="%)" />
+                    </StackPanel>
+                    <TextBlock Grid.Row="0" Grid.Column="12">NetProfit(pt):</TextBlock>
+                    <TextBlock Grid.Row="0" Grid.Column="14" Text="{Binding NetProfitPt, StringFormat=F2}" />
+                    <TextBlock Grid.Row="0" Grid.Column="16" Foreground="#FF006400">Profit/deal(pt):</TextBlock>
+                    <TextBlock Grid.Row="0" Grid.Column="18" Foreground="#FF006400" Text="{Binding ProfitPerDealPt, StringFormat=F2}" />
+                    <TextBlock Grid.Row="0" Grid.Column="20">NetProfit/deal(pt):</TextBlock>
+                    <TextBlock Grid.Row="0" Grid.Column="22" Text="{Binding NetProfitPerDeal, StringFormat=F2}" />
+                    <TextBlock Grid.Row="1" Grid.Column="0">PosOpenSlippage(pt):</TextBlock>
+                    <TextBlock Grid.Row="1" Grid.Column="2" Text="{Binding OpenSlippagePt, StringFormat=F2}" />
+                    <TextBlock Grid.Row="1" Grid.Column="4">PosOpenSlippageMax(pt):</TextBlock>
+                    <TextBlock Grid.Row="1" Grid.Column="6" Text="{Binding OpenSlippagePtMax, StringFormat=F2}" />
+                    <TextBlock Grid.Row="1" Grid.Column="8">PosCloseSlippage(pt):</TextBlock>
+                    <TextBlock Grid.Row="1" Grid.Column="10" Text="{Binding CloseSlippagePt, StringFormat=F2}" />
+                    <TextBlock Grid.Row="1" Grid.Column="12">PosCloseSlippageMax(pt):</TextBlock>
+                    <TextBlock Grid.Row="1" Grid.Column="14" Text="{Binding CloseSlippagePtMax, StringFormat=F2}" />
+                    <TextBlock Grid.Row="2" Grid.Column="0" Foreground="#FF006400">OppOpenSlippage(pt):</TextBlock>
+                    <TextBlock Grid.Row="2" Grid.Column="2" Foreground="#FF006400" Text="{Binding OppOpenSlippagePt, StringFormat=F2}" />
+                    <TextBlock Grid.Row="2" Grid.Column="4">OppOpenSlippageMax(pt):</TextBlock>
+                    <TextBlock Grid.Row="2" Grid.Column="6" Text="{Binding OppOpenSlippagePtMax, StringFormat=F2}" />
+                    <TextBlock Grid.Row="2" Grid.Column="8" Foreground="#FF006400">OppCloseSlippage(pt):</TextBlock>
+                    <TextBlock Grid.Row="2" Grid.Column="10" Foreground="#FF006400" Text="{Binding OppCloseSlippagePt, StringFormat=F2}" />
+                    <TextBlock Grid.Row="2" Grid.Column="12">OppCloseSlippageMax(pt):</TextBlock>
+                    <TextBlock Grid.Row="2" Grid.Column="14" Text="{Binding OppCloseSlippagePtMax, StringFormat=F2}" />
+                    <TextBlock Grid.Row="3" Grid.Column="0">PosOpenExecutionTime(ms):</TextBlock>
+                    <TextBlock Grid.Row="3" Grid.Column="2" Text="{Binding OpenExecutionTimeMs, StringFormat=F2}" />
+                    <TextBlock Grid.Row="3" Grid.Column="4">PosOpenExecutionTimeMax(ms):</TextBlock>
+                    <TextBlock Grid.Row="3" Grid.Column="6" Text="{Binding OpenExecutionTimeMsMax, StringFormat=F2}" />
+                    <TextBlock Grid.Row="3" Grid.Column="8">PosCloseExecutionTime(ms):</TextBlock>
+                    <TextBlock Grid.Row="3" Grid.Column="10" Text="{Binding CloseExecutionTimeMs, StringFormat=F2}" />
+                    <TextBlock Grid.Row="3" Grid.Column="12">PosCloseExecutionTimeMax(ms):</TextBlock>
+                    <TextBlock Grid.Row="3" Grid.Column="14" Text="{Binding CloseExecutionTimeMsMax, StringFormat=F2}" />
+                    <TextBlock Grid.Row="4" Grid.Column="0" Foreground="#FF006400">OppOpenExecutionTime(ms):</TextBlock>
+                    <TextBlock Grid.Row="4" Grid.Column="2" Foreground="#FF006400" Text="{Binding OppOpenExecutionTimeMs, StringFormat=F2}" />
+                    <TextBlock Grid.Row="4" Grid.Column="4">OppOpenExecutionTimeMax(ms):</TextBlock>
+                    <TextBlock Grid.Row="4" Grid.Column="6" Text="{Binding OppOpenExecutionTimeMsMax, StringFormat=F2}" />
+                    <TextBlock Grid.Row="4" Grid.Column="8" Foreground="#FF006400">OppCloseExecutionTime(ms):</TextBlock>
+                    <TextBlock Grid.Row="4" Grid.Column="10" Foreground="#FF006400" Text="{Binding OppCloseExecutionTimeMs, StringFormat=F2}" />
+                    <TextBlock Grid.Row="4" Grid.Column="12">OppCloseExecutionTimeMax(ms):</TextBlock>
+                    <TextBlock Grid.Row="4" Grid.Column="14" Text="{Binding OppCloseExecutionTimeMsMax, StringFormat=F2}" />
+                  </Grid>
+                </Grid>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ListBox>
+        </Grid>
+      </TabItem>
+      <TabItem Name="tiOpps" Header="Opportunities" Visibility="Collapsed">
+        <Grid>
+          <Grid.RowDefinitions>
+            <RowDefinition />
+            <RowDefinition Height="Auto" />
+          </Grid.RowDefinitions>
+          <DataGrid Name="dgOpps" Grid.Row="0" AutoGenerateColumns="False" BorderThickness="0" IsReadOnly="True" ClipboardCopyMode="IncludeHeader" CanUserAddRows="False" CanUserDeleteRows="False" CanUserReorderColumns="False" CanUserResizeRows="False" MouseDoubleClick="DgOpps_MouseDoubleClick">
+            <DataGrid.Columns>
+              <DataGridTextColumn Header="Side" Binding="{Binding Side}" />
+              <DataGridTextColumn Header="OpenTime" Binding="{Binding OpenTime, StringFormat='{}{0:HH:mm:ss.fff}'}" />
+              <DataGridTextColumn Header="OpenExecutionTimeMs" Binding="{Binding OpenExecutionTimeMs}" />
+              <DataGridTextColumn Header="OpenSlippagePt" Binding="{Binding OpenSlippagePt}" />
+              <DataGridTextColumn Header="CloseTime" Binding="{Binding CloseTime, StringFormat='{}{0:HH:mm:ss.fff}'}" />
+              <DataGridTextColumn Header="CloseExecutionTimeMs" Binding="{Binding CloseExecutionTimeMs}" />
+              <DataGridTextColumn Header="CloseSlippagePt" Binding="{Binding CloseSlippagePt}" />
+              <DataGridTextColumn Header="CloseReason" Binding="{Binding CloseReason}" />
+              <DataGridTextColumn Header="ProfitPt" Binding="{Binding ProfitPt}" />
+              <DataGridTextColumn Header="SlotNo" Binding="{Binding SlotNo}" />
+            </DataGrid.Columns>
+          </DataGrid>
+          <Grid Name="spOppsSummary" Row="1" Background="#FFF0F8FF">
+            <FrameworkElement.Resources>
+              <ResourceDictionary>
+                <Style x:Key="{x:Type TextBlock}" TargetType="{x:Type TextBlock}">
+                  <Setter Property="Foreground" Value="#FF000000" />
+                </Style>
+              </ResourceDictionary>
+            </FrameworkElement.Resources>
+            <Grid.RowDefinitions>
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="Auto" />
+              <ColumnDefinition Width="3" />
+              <ColumnDefinition Width="Auto" />
+              <ColumnDefinition Width="30" />
+              <ColumnDefinition Width="Auto" />
+              <ColumnDefinition Width="3" />
+              <ColumnDefinition Width="Auto" />
+              <ColumnDefinition Width="30" />
+              <ColumnDefinition Width="Auto" />
+              <ColumnDefinition Width="3" />
+              <ColumnDefinition Width="Auto" />
+              <ColumnDefinition Width="30" />
+              <ColumnDefinition Width="Auto" />
+              <ColumnDefinition Width="3" />
+              <ColumnDefinition Width="Auto" />
+              <ColumnDefinition Width="30" />
+              <ColumnDefinition Width="Auto" />
+              <ColumnDefinition Width="3" />
+              <ColumnDefinition Width="Auto" />
+              <ColumnDefinition Width="30" />
+              <ColumnDefinition Width="Auto" />
+              <ColumnDefinition Width="3" />
+              <ColumnDefinition Width="Auto" />
+              <ColumnDefinition Width="30" />
+              <ColumnDefinition Width="Auto" />
+              <ColumnDefinition Width="3" />
+              <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <TextBlock Grid.Row="0" Grid.Column="0">Opportunities count:</TextBlock>
+            <TextBlock Grid.Row="0" Grid.Column="2" Text="{Binding OpportunitiesCount}" />
+            <TextBlock Grid.Row="0" Grid.Column="4">Profit(pt):</TextBlock>
+            <TextBlock Grid.Row="0" Grid.Column="6" Text="{Binding ProfitPt, StringFormat=F2}" />
+            <TextBlock Grid.Row="0" Grid.Column="16">Profit/deal(pt):</TextBlock>
+            <TextBlock Grid.Row="0" Grid.Column="18" Text="{Binding ProfitPerDealPt, StringFormat=F2}" />
+            <TextBlock Grid.Row="1" Grid.Column="0">OpenSlippage(pt):</TextBlock>
+            <TextBlock Grid.Row="1" Grid.Column="2" Text="{Binding OpenSlippagePt, StringFormat=F2}" />
+            <TextBlock Grid.Row="1" Grid.Column="4">CloseSlippage(pt):</TextBlock>
+            <TextBlock Grid.Row="1" Grid.Column="6" Text="{Binding CloseSlippagePt, StringFormat=F2}" />
+            <TextBlock Grid.Row="2" Grid.Column="0">OpenExecutionTime(ms):</TextBlock>
+            <TextBlock Grid.Row="2" Grid.Column="2" Text="{Binding OpenExecutionTimeMs, StringFormat=F2}" />
+            <TextBlock Grid.Row="2" Grid.Column="4">CloseExecutionTime(ms):</TextBlock>
+            <TextBlock Grid.Row="2" Grid.Column="6" Text="{Binding CloseExecutionTimeMs, StringFormat=F2}" />
+          </Grid>
+        </Grid>
+      </TabItem>
+      <TabItem Name="tiDebug" Header="Debug" Visibility="Collapsed">
+        <DataGrid Name="dgDebug" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" CanUserDeleteRows="False" CanUserReorderColumns="False" CanUserResizeRows="False" CanUserSortColumns="False" ClipboardCopyMode="IncludeHeader" EnableRowVirtualization="True" EnableColumnVirtualization="True" VirtualizingPanel.IsVirtualizing="True" MouseDoubleClick="DgDebug_MouseDoubleClick" />
+      </TabItem>
+    </TabControl>
+    <Button Name="buSaveToCSV" Visibility="Collapsed" VerticalAlignment="Top" HorizontalAlignment="Right" Style="{StaticResource myBlueButton2}" Margin="3" MinWidth="50" Click="BuSaveToCSV_Click">CSV</Button>
+  </Grid>
+</UserControl>

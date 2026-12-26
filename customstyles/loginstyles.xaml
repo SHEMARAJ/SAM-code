@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Style x:Key="myEngButton" TargetType="{x:Type ToggleButton}">
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type ToggleButton}">
+          <Grid>
+            <Border Name="PART_border" Background="#00FFFFFF" BorderThickness="0">
+              <Border.BorderBrush>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                  <GradientBrush.GradientStops>
+                    <GradientStop Offset="0" Color="#ff6e02" />
+                    <GradientStop Offset="0.5" Color="#ffff00" />
+                    <GradientStop Offset="1" Color="#ff6e02" />
+                  </GradientBrush.GradientStops>
+                </LinearGradientBrush>
+              </Border.BorderBrush>
+              <Image Name="PART_image" Height="28" Width="56" VerticalAlignment="Center" Margin="2" Source="/Sam;component/Resources/Images/eng1.png" />
+            </Border>
+            <ContentPresenter />
+          </Grid>
+          <ControlTemplate.Triggers>
+            <Trigger Property="UIElement.IsMouseOver" Value="True">
+              <Setter TargetName="PART_border" Property="Border.BorderThickness" Value="1" />
+              <Setter TargetName="PART_image" Property="Margin" Value="1" />
+            </Trigger>
+            <Trigger Property="ToggleButton.IsChecked" Value="True">
+              <Setter TargetName="PART_border" Property="Border.BorderThickness" Value="2" />
+              <Setter TargetName="PART_image" Property="Margin" Value="0" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style x:Key="myChiButton" TargetType="{x:Type ToggleButton}">
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type ToggleButton}">
+          <Grid>
+            <Border Name="PART_border" Background="#00FFFFFF" BorderThickness="0">
+              <Border.BorderBrush>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                  <GradientBrush.GradientStops>
+                    <GradientStop Offset="0" Color="#ff6e02" />
+                    <GradientStop Offset="0.5" Color="#ffff00" />
+                    <GradientStop Offset="1" Color="#ff6e02" />
+                  </GradientBrush.GradientStops>
+                </LinearGradientBrush>
+              </Border.BorderBrush>
+              <Image Name="PART_image" Height="28" Width="56" Margin="2" Source="/Sam;component/Resources/Images/chi1.png" />
+            </Border>
+            <ContentPresenter />
+          </Grid>
+          <ControlTemplate.Triggers>
+            <Trigger Property="UIElement.IsMouseOver" Value="True">
+              <Setter TargetName="PART_border" Property="Border.BorderThickness" Value="1" />
+              <Setter TargetName="PART_image" Property="Margin" Value="1" />
+            </Trigger>
+            <Trigger Property="ToggleButton.IsChecked" Value="True">
+              <Setter TargetName="PART_border" Property="Border.BorderThickness" Value="2" />
+              <Setter TargetName="PART_image" Property="Margin" Value="0" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style x:Key="blueRadialButton" TargetType="{x:Type Button}">
+    <Setter Property="Foreground" Value="#FFFFFFFF" />
+    <Setter Property="FontSize" Value="16" />
+    <Setter Property="FrameworkElement.Cursor" Value="Hand" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type Button}">
+          <Border Name="PART_border" Background="#006dc5" BorderThickness="2" Padding="2">
+            <Border.BorderBrush>
+              <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                <GradientBrush.GradientStops>
+                  <GradientStop Offset="0" Color="#ff6e02" />
+                  <GradientStop Offset="0.5" Color="#ffff00" />
+                  <GradientStop Offset="1" Color="#ff6e02" />
+                </GradientBrush.GradientStops>
+              </LinearGradientBrush>
+            </Border.BorderBrush>
+            <ContentPresenter Margin="5,1,5,2" HorizontalAlignment="Center" VerticalAlignment="Center" />
+          </Border>
+          <ControlTemplate.Triggers>
+            <MultiTrigger>
+              <MultiTrigger.Conditions>
+                <Condition Property="UIElement.IsMouseOver" Value="True" />
+                <Condition Property="IsEnabled" Value="True" />
+              </MultiTrigger.Conditions>
+              <Setter Property="Foreground" Value="#bfd730" />
+            </MultiTrigger>
+            <MultiTrigger>
+              <MultiTrigger.Conditions>
+                <Condition Property="IsPressed" Value="True" />
+                <Condition Property="IsEnabled" Value="True" />
+              </MultiTrigger.Conditions>
+              <Setter TargetName="PART_border" Property="UIElement.Opacity" Value="0.7" />
+            </MultiTrigger>
+            <Trigger Property="IsEnabled" Value="False">
+              <Setter Property="FrameworkElement.Cursor" Value="Arrow" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style x:Key="redRadialText" TargetType="{x:Type TextBox}">
+    <Setter Property="Foreground" Value="#FFFFFFFF" />
+    <Setter Property="FontSize" Value="16" />
+    <Setter Property="TextBoxBase.CaretBrush" Value="#ffffff" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type TextBox}">
+          <Border Name="PART_Border" Background="#ff3a00" BorderThickness="2" Padding="2">
+            <Border.BorderBrush>
+              <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                <GradientBrush.GradientStops>
+                  <GradientStop Offset="0" Color="#ff6e02" />
+                  <GradientStop Offset="0.5" Color="#ffff00" />
+                  <GradientStop Offset="1" Color="#ff6e02" />
+                </GradientBrush.GradientStops>
+              </LinearGradientBrush>
+            </Border.BorderBrush>
+            <ScrollViewer Name="PART_ContentHost" Margin="1,2" />
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="UIElement.IsMouseOver" Value="true">
+              <Setter TargetName="PART_Border" Property="Border.Background" Value="#ff3a00" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+</ResourceDictionary>

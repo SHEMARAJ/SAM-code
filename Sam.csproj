@@ -1,0 +1,477 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>Sam</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <OutputType>WinExe</OutputType>
+    <UseWPF>True</UseWPF>
+    <UseWindowsForms>True</UseWindowsForms>
+    <TargetFramework>net10.0-windows7.0</TargetFramework>
+    <PlatformTarget>x64</PlatformTarget>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>14.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <RootNamespace />
+  </PropertyGroup>
+  <ItemGroup>
+    <None Remove="Sam.Resources.Embedded.MT5Connector.dll" />
+    <None Remove="Sam.Resources.Embedded.MTConnector.dll" />
+    <None Remove="Sam.Resources.Embedded.WesternpipsConnector4.ex4" />
+    <None Remove="Sam.Resources.Embedded.WesternpipsConnector5.ex5" />
+    <EmbeddedResource Include="Sam.Resources.Embedded.MT5Connector.dll" LogicalName="Sam.Resources.Embedded.MT5Connector.dll" />
+    <EmbeddedResource Include="Sam.Resources.Embedded.MTConnector.dll" LogicalName="Sam.Resources.Embedded.MTConnector.dll" />
+    <EmbeddedResource Include="Sam.Resources.Embedded.WesternpipsConnector4.ex4" LogicalName="Sam.Resources.Embedded.WesternpipsConnector4.ex4" />
+    <EmbeddedResource Include="Sam.Resources.Embedded.WesternpipsConnector5.ex5" LogicalName="Sam.Resources.Embedded.WesternpipsConnector5.ex5" />
+    <ApplicationDefinition Remove="Sam\App.xaml" />
+    <ApplicationDefinition Include="Sam\App.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="app.xaml" />
+    <Page Remove="customstyles\buttonstyles.xaml" />
+    <Page Remove="customstyles\checkboxstyles.xaml" />
+    <Page Remove="customstyles\comboboxstyles.xaml" />
+    <Page Remove="customstyles\contextmenustyles.xaml" />
+    <Page Remove="customstyles\datagridstyles.xaml" />
+    <Page Remove="customstyles\groupboxstyles.xaml" />
+    <Page Remove="customstyles\listboxstyles.xaml" />
+    <Page Remove="customstyles\loginstyles.xaml" />
+    <Page Remove="customstyles\menustyles.xaml" />
+    <Page Remove="customstyles\resources.xaml" />
+    <Page Remove="customstyles\scrollbarstyles.xaml" />
+    <Page Remove="customstyles\styles.xaml" />
+    <Page Remove="customstyles\tabcontrolstyles.xaml" />
+    <Page Remove="customstyles\textboxstyles.xaml" />
+    <Page Remove="languages\chinese.xaml" />
+    <Page Remove="languages\english.xaml" />
+    <Page Remove="Sam.Controls\DiagnosticsGrid.xaml" />
+    <Page Remove="Sam.CustomStyles\CustomWindowStyle.xaml" />
+    <Page Remove="Sam.Editors\Editor24ExchangeFix.xaml" />
+    <Page Remove="Sam.Editors\EditorActivFin.xaml" />
+    <Page Remove="Sam.Editors\EditorCboeFix.xaml" />
+    <Page Remove="Sam.Editors\EditorCboeItchFix.xaml" />
+    <Page Remove="Sam.Editors\EditorCcxt.xaml" />
+    <Page Remove="Sam.Editors\EditorCelerFix.xaml" />
+    <Page Remove="Sam.Editors\EditorCfhFix.xaml" />
+    <Page Remove="Sam.Editors\EditorCTraderFix.xaml" />
+    <Page Remove="Sam.Editors\EditorDukasFix.xaml" />
+    <Page Remove="Sam.Editors\EditorDxFeedFix.xaml" />
+    <Page Remove="Sam.Editors\EditorEuronextFix.xaml" />
+    <Page Remove="Sam.Editors\EditorExanteFix.xaml" />
+    <Page Remove="Sam.Editors\EditorFastMatch.xaml" />
+    <Page Remove="Sam.Editors\EditorFix.xaml" />
+    <Page Remove="Sam.Editors\EditorFlexTradeFix.xaml" />
+    <Page Remove="Sam.Editors\EditorFortexFix.xaml" />
+    <Page Remove="Sam.Editors\EditorFxcmFix.xaml" />
+    <Page Remove="Sam.Editors\EditorFxPigFix.xaml" />
+    <Page Remove="Sam.Editors\EditorGCexFix.xaml" />
+    <Page Remove="Sam.Editors\EditorGoldIMatrixFix.xaml" />
+    <Page Remove="Sam.Editors\EditorIB.xaml" />
+    <Page Remove="Sam.Editors\EditorIntegralFix.xaml" />
+    <Page Remove="Sam.Editors\EditorJust2tradeFix.xaml" />
+    <Page Remove="Sam.Editors\EditorLMaxApi.xaml" />
+    <Page Remove="Sam.Editors\EditorLMaxFix.xaml" />
+    <Page Remove="Sam.Editors\EditorMatchTradeFix.xaml" />
+    <Page Remove="Sam.Editors\EditorMaxxTraderFix.xaml" />
+    <Page Remove="Sam.Editors\EditorMT4.xaml" />
+    <Page Remove="Sam.Editors\EditorMT4EA.xaml" />
+    <Page Remove="Sam.Editors\EditorMT5.xaml" />
+    <Page Remove="Sam.Editors\EditorMT5EA.xaml" />
+    <Page Remove="Sam.Editors\EditorOgmFix.xaml" />
+    <Page Remove="Sam.Editors\EditorOneZeroFix.xaml" />
+    <Page Remove="Sam.Editors\EditorPrimeXmFix.xaml" />
+    <Page Remove="Sam.Editors\EditorRithmic.xaml" />
+    <Page Remove="Sam.Editors\EditorRoeFix.xaml" />
+    <Page Remove="Sam.Editors\EditorSaxoAPI.xaml" />
+    <Page Remove="Sam.Editors\EditorSaxoFix.xaml" />
+    <Page Remove="Sam.Editors\EditorSolidFxFix.xaml" />
+    <Page Remove="Sam.Editors\EditorSpotexFix.xaml" />
+    <Page Remove="Sam.Editors\EditorTraderMadeFix.xaml" />
+    <Page Remove="Sam.Editors\EditorXenFinFix.xaml" />
+    <Page Remove="Sam.Editors\EditorXtrdFix.xaml" />
+    <Page Remove="Sam.TradeTabs\BacktestMulti.xaml" />
+    <Page Remove="Sam.Windows\ChangeIpDialog.xaml" />
+    <Page Remove="Sam.Windows\ChangeIpVerifyDialog.xaml" />
+    <Page Remove="Sam\AddHeader.xaml" />
+    <Page Remove="Sam\AlgoTradeControl.xaml" />
+    <Page Remove="Sam\Analyzer.xaml" />
+    <Page Remove="Sam\CircularProgressBar.xaml" />
+    <Page Remove="Sam\ConnectorsControl.xaml" />
+    <Page Remove="Sam\DailyScheduleControl.xaml" />
+    <Page Remove="Sam\Dashboard.xaml" />
+    <Page Remove="Sam\DashHeader.xaml" />
+    <Page Remove="Sam\ExecutionControlEditor.xaml" />
+    <Page Remove="Sam\ExpertInstaller.xaml" />
+    <Page Remove="Sam\Login.xaml" />
+    <Page Remove="Sam\MainWindow.xaml" />
+    <Page Remove="Sam\MessageWindow.xaml" />
+    <Page Remove="Sam\NewsEventEditorDialog.xaml" />
+    <Page Remove="Sam\NewsLoaderDialog.xaml" />
+    <Page Remove="Sam\OptionsControl.xaml" />
+    <Page Remove="Sam\OrderTypeEditor.xaml" />
+    <Page Remove="Sam\PriceMarker.xaml" />
+    <Page Remove="Sam\ProviderControl.xaml" />
+    <Page Remove="Sam\ProviderDescription.xaml" />
+    <Page Remove="Sam\ProviderEditDialog.xaml" />
+    <Page Remove="Sam\SchedulerPeriodEditorDialog.xaml" />
+    <Page Remove="Sam\SchedulersControl.xaml" />
+    <Page Remove="Sam\SelectConnectorDialog.xaml" />
+    <Page Remove="Sam\StrategiesControl.xaml" />
+    <Page Remove="Sam\TabAddButton.xaml" />
+    <Page Remove="Sam\TradeConnectorTest.xaml" />
+    <Page Remove="Sam\TradeCopier.xaml" />
+    <Page Remove="Sam\TradeLatency.xaml" />
+    <Page Remove="Sam\TradeMultiLeg.xaml" />
+    <Page Remove="Sam\TradeOneLeg.xaml" />
+    <Page Remove="Sam\TradeOneLegHidden.xaml" />
+    <Page Remove="Sam\TradeOneLegMulti.xaml" />
+    <Page Remove="Sam\TradeRemote.xaml" />
+    <Page Remove="Sam\TradeSchedulerControl.xaml" />
+    <Page Remove="Sam\TradeSchedulerEditorDialog.xaml" />
+    <Page Remove="Sam\TradesDiscoveryDialog.xaml" />
+    <Page Remove="Sam\TradeTwoLegLock.xaml" />
+    <Page Remove="Sam\TradeTwoLegSimpleHedge.xaml" />
+    <Page Remove="Sam\TradeTwoLegStandard.xaml" />
+    <Page Remove="Sam\TradeVisualizer.xaml" />
+    <Page Include="customstyles\buttonstyles.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="customstyles/buttonstyles.xaml" />
+    <Page Include="customstyles\checkboxstyles.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="customstyles/checkboxstyles.xaml" />
+    <Page Include="customstyles\comboboxstyles.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="customstyles/comboboxstyles.xaml" />
+    <Page Include="customstyles\contextmenustyles.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="customstyles/contextmenustyles.xaml" />
+    <Page Include="customstyles\datagridstyles.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="customstyles/datagridstyles.xaml" />
+    <Page Include="customstyles\groupboxstyles.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="customstyles/groupboxstyles.xaml" />
+    <Page Include="customstyles\listboxstyles.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="customstyles/listboxstyles.xaml" />
+    <Page Include="customstyles\loginstyles.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="customstyles/loginstyles.xaml" />
+    <Page Include="customstyles\menustyles.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="customstyles/menustyles.xaml" />
+    <Page Include="customstyles\resources.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="customstyles/resources.xaml" />
+    <Page Include="customstyles\scrollbarstyles.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="customstyles/scrollbarstyles.xaml" />
+    <Page Include="customstyles\styles.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="customstyles/styles.xaml" />
+    <Page Include="customstyles\tabcontrolstyles.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="customstyles/tabcontrolstyles.xaml" />
+    <Page Include="customstyles\textboxstyles.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="customstyles/textboxstyles.xaml" />
+    <Page Include="languages\chinese.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="languages/chinese.xaml" />
+    <Page Include="languages\english.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="languages/english.xaml" />
+    <Page Include="Sam.Controls\DiagnosticsGrid.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="controls/diagnosticsgrid.xaml" />
+    <Page Include="Sam.CustomStyles\CustomWindowStyle.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="customstyles/customwindowstyle.xaml" />
+    <Page Include="Sam.Editors\Editor24ExchangeFix.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="connectors/editors/editor24exchangefix.xaml" />
+    <Page Include="Sam.Editors\EditorActivFin.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="connectors/editors/editoractivfin.xaml" />
+    <Page Include="Sam.Editors\EditorCboeFix.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="connectors/editors/editorcboefix.xaml" />
+    <Page Include="Sam.Editors\EditorCboeItchFix.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="connectors/editors/editorcboeitchfix.xaml" />
+    <Page Include="Sam.Editors\EditorCcxt.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="connectors/editors/editorccxt.xaml" />
+    <Page Include="Sam.Editors\EditorCelerFix.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="connectors/editors/editorcelerfix.xaml" />
+    <Page Include="Sam.Editors\EditorCfhFix.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="connectors/editors/editorcfhfix.xaml" />
+    <Page Include="Sam.Editors\EditorCTraderFix.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="connectors/editors/editorctraderfix.xaml" />
+    <Page Include="Sam.Editors\EditorDukasFix.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="connectors/editors/editordukasfix.xaml" />
+    <Page Include="Sam.Editors\EditorDxFeedFix.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="connectors/editors/editordxfeedfix.xaml" />
+    <Page Include="Sam.Editors\EditorEuronextFix.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="connectors/editors/editoreuronextfix.xaml" />
+    <Page Include="Sam.Editors\EditorExanteFix.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="connectors/editors/editorexantefix.xaml" />
+    <Page Include="Sam.Editors\EditorFastMatch.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="connectors/editors/editorfastmatch.xaml" />
+    <Page Include="Sam.Editors\EditorFix.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="connectors/editors/editorfix.xaml" />
+    <Page Include="Sam.Editors\EditorFlexTradeFix.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="connectors/editors/editorflextradefix.xaml" />
+    <Page Include="Sam.Editors\EditorFortexFix.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="connectors/editors/editorfortexfix.xaml" />
+    <Page Include="Sam.Editors\EditorFxcmFix.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="connectors/editors/editorfxcmfix.xaml" />
+    <Page Include="Sam.Editors\EditorFxPigFix.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="connectors/editors/editorfxpigfix.xaml" />
+    <Page Include="Sam.Editors\EditorGCexFix.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="connectors/editors/editorgcexfix.xaml" />
+    <Page Include="Sam.Editors\EditorGoldIMatrixFix.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="connectors/editors/editorgoldimatrixfix.xaml" />
+    <Page Include="Sam.Editors\EditorIB.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="connectors/editors/editorib.xaml" />
+    <Page Include="Sam.Editors\EditorIntegralFix.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="connectors/editors/editorintegralfix.xaml" />
+    <Page Include="Sam.Editors\EditorJust2tradeFix.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="connectors/editors/editorjust2tradefix.xaml" />
+    <Page Include="Sam.Editors\EditorLMaxApi.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="connectors/editors/editorlmaxapi.xaml" />
+    <Page Include="Sam.Editors\EditorLMaxFix.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="connectors/editors/editorlmaxfix.xaml" />
+    <Page Include="Sam.Editors\EditorMatchTradeFix.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="connectors/editors/editormatchtradefix.xaml" />
+    <Page Include="Sam.Editors\EditorMaxxTraderFix.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="connectors/editors/editormaxxtraderfix.xaml" />
+    <Page Include="Sam.Editors\EditorMT4.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="connectors/editors/editormt4.xaml" />
+    <Page Include="Sam.Editors\EditorMT4EA.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="connectors/editors/editormt4ea.xaml" />
+    <Page Include="Sam.Editors\EditorMT5.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="connectors/editors/editormt5.xaml" />
+    <Page Include="Sam.Editors\EditorMT5EA.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="connectors/editors/editormt5ea.xaml" />
+    <Page Include="Sam.Editors\EditorOgmFix.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="connectors/editors/editorogmfix.xaml" />
+    <Page Include="Sam.Editors\EditorOneZeroFix.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="connectors/editors/editoronezerofix.xaml" />
+    <Page Include="Sam.Editors\EditorPrimeXmFix.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="connectors/editors/editorprimexmfix.xaml" />
+    <Page Include="Sam.Editors\EditorRithmic.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="connectors/editors/editorrithmic.xaml" />
+    <Page Include="Sam.Editors\EditorRoeFix.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="connectors/editors/editorroefix.xaml" />
+    <Page Include="Sam.Editors\EditorSaxoAPI.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="connectors/editors/editorsaxoapi.xaml" />
+    <Page Include="Sam.Editors\EditorSaxoFix.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="connectors/editors/editorsaxofix.xaml" />
+    <Page Include="Sam.Editors\EditorSolidFxFix.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="connectors/editors/editorsolidfxfix.xaml" />
+    <Page Include="Sam.Editors\EditorSpotexFix.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="connectors/editors/editorspotexfix.xaml" />
+    <Page Include="Sam.Editors\EditorTraderMadeFix.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="connectors/editors/editortradermadefix.xaml" />
+    <Page Include="Sam.Editors\EditorXenFinFix.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="connectors/editors/editorxenfinfix.xaml" />
+    <Page Include="Sam.Editors\EditorXtrdFix.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="connectors/editors/editorxtrdfix.xaml" />
+    <Page Include="Sam.TradeTabs\BacktestMulti.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="tabs/backtesttabs/backtestmulti.xaml" />
+    <Page Include="Sam.Windows\ChangeIpDialog.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="windows/changeipdialog.xaml" />
+    <Page Include="Sam.Windows\ChangeIpVerifyDialog.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="windows/changeipverifydialog.xaml" />
+    <Page Include="Sam\AddHeader.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="views/addheader.xaml" />
+    <Page Include="Sam\AlgoTradeControl.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="views/algotradecontrol.xaml" />
+    <Page Include="Sam\Analyzer.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="windows/analyzer.xaml" />
+    <Page Include="Sam\CircularProgressBar.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="controls/circularprogressbar.xaml" />
+    <Page Include="Sam\ConnectorsControl.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="views/connectorscontrol.xaml" />
+    <Page Include="Sam\DailyScheduleControl.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="views/dailyschedulecontrol.xaml" />
+    <Page Include="Sam\Dashboard.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="views/dashboard.xaml" />
+    <Page Include="Sam\DashHeader.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="views/dashheader.xaml" />
+    <Page Include="Sam\ExecutionControlEditor.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="windows/executioncontroleditor.xaml" />
+    <Page Include="Sam\ExpertInstaller.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="windows/expertinstaller.xaml" />
+    <Page Include="Sam\Login.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="windows/login.xaml" />
+    <Page Include="Sam\MainWindow.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="windows/mainwindow/mainwindow.xaml" />
+    <Page Include="Sam\MessageWindow.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="windows/messagewindow.xaml" />
+    <Page Include="Sam\NewsEventEditorDialog.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="windows/newseventeditordialog.xaml" />
+    <Page Include="Sam\NewsLoaderDialog.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="windows/newsloaderdialog.xaml" />
+    <Page Include="Sam\OptionsControl.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="views/optionscontrol.xaml" />
+    <Page Include="Sam\OrderTypeEditor.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="windows/ordertypeeditor.xaml" />
+    <Page Include="Sam\PriceMarker.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="controls/pricemarker.xaml" />
+    <Page Include="Sam\ProviderControl.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="views/providercontrol.xaml" />
+    <Page Include="Sam\ProviderDescription.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="views/providerdescription.xaml" />
+    <Page Include="Sam\ProviderEditDialog.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="windows/providereditdialog.xaml" />
+    <Page Include="Sam\SchedulerPeriodEditorDialog.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="windows/schedulerperiodeditordialog.xaml" />
+    <Page Include="Sam\SchedulersControl.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="views/schedulerscontrol.xaml" />
+    <Page Include="Sam\SelectConnectorDialog.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="windows/selectconnectordialog.xaml" />
+    <Page Include="Sam\StrategiesControl.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="views/strategiescontrol.xaml" />
+    <Page Include="Sam\TabAddButton.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="views/tabaddbutton.xaml" />
+    <Page Include="Sam\TradeConnectorTest.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="tabs/testtabs/tradeconnectortest.xaml" />
+    <Page Include="Sam\TradeCopier.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="tabs/tradetabs/strategies/copier/tradecopier.xaml" />
+    <Page Include="Sam\TradeLatency.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="tabs/tradetabs/strategies/latency/tradelatency.xaml" />
+    <Page Include="Sam\TradeMultiLeg.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="tabs/tradetabs/strategies/multileg/trademultileg.xaml" />
+    <Page Include="Sam\TradeOneLeg.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="tabs/tradetabs/strategies/oneleg/tradeoneleg.xaml" />
+    <Page Include="Sam\TradeOneLegHidden.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="tabs/tradetabs/strategies/oneleghidden/tradeoneleghidden.xaml" />
+    <Page Include="Sam\TradeOneLegMulti.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="tabs/tradetabs/strategies/onelegmulti/tradeonelegmulti.xaml" />
+    <Page Include="Sam\TradeRemote.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="tabs/tradetabs/strategies/remote/traderemote.xaml" />
+    <Page Include="Sam\TradeSchedulerControl.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="views/tradeschedulercontrol.xaml" />
+    <Page Include="Sam\TradeSchedulerEditorDialog.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="windows/tradeschedulereditordialog.xaml" />
+    <Page Include="Sam\TradesDiscoveryDialog.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="windows/tradesdiscoverydialog.xaml" />
+    <Page Include="Sam\TradeTwoLegLock.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="tabs/tradetabs/strategies/twoleglock/tradetwoleglock.xaml" />
+    <Page Include="Sam\TradeTwoLegSimpleHedge.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="tabs/tradetabs/strategies/twolegsimplehedge/tradetwolegsimplehedge.xaml" />
+    <Page Include="Sam\TradeTwoLegStandard.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="tabs/tradetabs/strategies/twolegstandard/tradetwolegstandard.xaml" />
+    <Page Include="Sam\TradeVisualizer.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="tabs/tradetabs/tradevisualizer.xaml" />
+    <Resource Remove="resources\images\add.png" />
+    <Resource Remove="resources\images\add2.png" />
+    <Resource Remove="resources\images\addprovider.png" />
+    <Resource Remove="resources\images\appicon.ico" />
+    <Resource Remove="resources\images\blue-orb2.png" />
+    <Resource Remove="resources\images\chart.png" />
+    <Resource Remove="resources\images\chart2.png" />
+    <Resource Remove="resources\images\chi.png" />
+    <Resource Remove="resources\images\chi1.png" />
+    <Resource Remove="resources\images\clone.png" />
+    <Resource Remove="resources\images\close.png" />
+    <Resource Remove="resources\images\close2.png" />
+    <Resource Remove="resources\images\dashicon.png" />
+    <Resource Remove="resources\images\dashicon2.png" />
+    <Resource Remove="resources\images\delete.png" />
+    <Resource Remove="resources\images\deleteprovider.png" />
+    <Resource Remove="resources\images\download.png" />
+    <Resource Remove="resources\images\editprovider.png" />
+    <Resource Remove="resources\images\eng.png" />
+    <Resource Remove="resources\images\eng1.png" />
+    <Resource Remove="resources\images\green-orb.png" />
+    <Resource Remove="resources\images\green-orb2.png" />
+    <Resource Remove="resources\images\header.png" />
+    <Resource Remove="resources\images\home.png" />
+    <Resource Remove="resources\images\home2.png" />
+    <Resource Remove="resources\images\lights.png" />
+    <Resource Remove="resources\images\loginback.png" />
+    <Resource Remove="resources\images\logo8.png" />
+    <Resource Remove="resources\images\minimize.png" />
+    <Resource Remove="resources\images\minimize2.png" />
+    <Resource Remove="resources\images\openfile.png" />
+    <Resource Remove="resources\images\options.png" />
+    <Resource Remove="resources\images\options_hover.png" />
+    <Resource Remove="resources\images\pink-orb2.png" />
+    <Resource Remove="resources\images\prefs.png" />
+    <Resource Remove="resources\images\red-orb.png" />
+    <Resource Remove="resources\images\red-orb2.png" />
+    <Resource Remove="resources\images\savefile.png" />
+    <Resource Remove="resources\images\start.png" />
+    <Resource Remove="resources\images\status.png" />
+    <Resource Remove="resources\images\stop.png" />
+    <Resource Remove="resources\images\telegram.png" />
+    <Resource Remove="resources\images\trade.png" />
+    <Resource Remove="resources\images\yellow-orb.png" />
+    <Resource Remove="resources\images\yellow-orb2.png" />
+    <Resource Include="resources\images\add.png" LogicalName="resources/images/add.png" />
+    <Resource Include="resources\images\add2.png" LogicalName="resources/images/add2.png" />
+    <Resource Include="resources\images\addprovider.png" LogicalName="resources/images/addprovider.png" />
+    <Resource Include="resources\images\appicon.ico" LogicalName="resources/images/appicon.ico" />
+    <Resource Include="resources\images\blue-orb2.png" LogicalName="resources/images/blue-orb2.png" />
+    <Resource Include="resources\images\chart.png" LogicalName="resources/images/chart.png" />
+    <Resource Include="resources\images\chart2.png" LogicalName="resources/images/chart2.png" />
+    <Resource Include="resources\images\chi.png" LogicalName="resources/images/chi.png" />
+    <Resource Include="resources\images\chi1.png" LogicalName="resources/images/chi1.png" />
+    <Resource Include="resources\images\clone.png" LogicalName="resources/images/clone.png" />
+    <Resource Include="resources\images\close.png" LogicalName="resources/images/close.png" />
+    <Resource Include="resources\images\close2.png" LogicalName="resources/images/close2.png" />
+    <Resource Include="resources\images\dashicon.png" LogicalName="resources/images/dashicon.png" />
+    <Resource Include="resources\images\dashicon2.png" LogicalName="resources/images/dashicon2.png" />
+    <Resource Include="resources\images\delete.png" LogicalName="resources/images/delete.png" />
+    <Resource Include="resources\images\deleteprovider.png" LogicalName="resources/images/deleteprovider.png" />
+    <Resource Include="resources\images\download.png" LogicalName="resources/images/download.png" />
+    <Resource Include="resources\images\editprovider.png" LogicalName="resources/images/editprovider.png" />
+    <Resource Include="resources\images\eng.png" LogicalName="resources/images/eng.png" />
+    <Resource Include="resources\images\eng1.png" LogicalName="resources/images/eng1.png" />
+    <Resource Include="resources\images\green-orb.png" LogicalName="resources/images/green-orb.png" />
+    <Resource Include="resources\images\green-orb2.png" LogicalName="resources/images/green-orb2.png" />
+    <Resource Include="resources\images\header.png" LogicalName="resources/images/header.png" />
+    <Resource Include="resources\images\home.png" LogicalName="resources/images/home.png" />
+    <Resource Include="resources\images\home2.png" LogicalName="resources/images/home2.png" />
+    <Resource Include="resources\images\lights.png" LogicalName="resources/images/lights.png" />
+    <Resource Include="resources\images\loginback.png" LogicalName="resources/images/loginback.png" />
+    <Resource Include="resources\images\logo8.png" LogicalName="resources/images/logo8.png" />
+    <Resource Include="resources\images\minimize.png" LogicalName="resources/images/minimize.png" />
+    <Resource Include="resources\images\minimize2.png" LogicalName="resources/images/minimize2.png" />
+    <Resource Include="resources\images\openfile.png" LogicalName="resources/images/openfile.png" />
+    <Resource Include="resources\images\options.png" LogicalName="resources/images/options.png" />
+    <Resource Include="resources\images\options_hover.png" LogicalName="resources/images/options_hover.png" />
+    <Resource Include="resources\images\pink-orb2.png" LogicalName="resources/images/pink-orb2.png" />
+    <Resource Include="resources\images\prefs.png" LogicalName="resources/images/prefs.png" />
+    <Resource Include="resources\images\red-orb.png" LogicalName="resources/images/red-orb.png" />
+    <Resource Include="resources\images\red-orb2.png" LogicalName="resources/images/red-orb2.png" />
+    <Resource Include="resources\images\savefile.png" LogicalName="resources/images/savefile.png" />
+    <Resource Include="resources\images\start.png" LogicalName="resources/images/start.png" />
+    <Resource Include="resources\images\status.png" LogicalName="resources/images/status.png" />
+    <Resource Include="resources\images\stop.png" LogicalName="resources/images/stop.png" />
+    <Resource Include="resources\images\telegram.png" LogicalName="resources/images/telegram.png" />
+    <Resource Include="resources\images\trade.png" LogicalName="resources/images/trade.png" />
+    <Resource Include="resources\images\yellow-orb.png" LogicalName="resources/images/yellow-orb.png" />
+    <Resource Include="resources\images\yellow-orb2.png" LogicalName="resources/images/yellow-orb2.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="Serilog">
+      <HintPath>..\Input\Serilog.dll</HintPath>
+    </Reference>
+    <Reference Include="Westernpips.Private7.Cloud.Abstractions">
+      <HintPath>..\Input\Westernpips.Private7.Cloud.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Westernpips.Shared">
+      <HintPath>..\Input\Westernpips.Shared.dll</HintPath>
+    </Reference>
+    <Reference Include="Westernpips.WPF">
+      <HintPath>..\Input\Westernpips.WPF.dll</HintPath>
+    </Reference>
+    <Reference Include="WatsonTcp">
+      <HintPath>..\Input\WatsonTcp.dll</HintPath>
+    </Reference>
+    <Reference Include="Ookii.Dialogs.Wpf">
+      <HintPath>..\Input\Ookii.Dialogs.Wpf.dll</HintPath>
+    </Reference>
+    <Reference Include="Westernpips.Api.Client">
+      <HintPath>..\Input\Westernpips.Api.Client.dll</HintPath>
+    </Reference>
+    <Reference Include="WpfColorPicker">
+      <HintPath>..\Input\WpfColorPicker.dll</HintPath>
+    </Reference>
+    <Reference Include="MT4ServerAPI">
+      <HintPath>..\Input\MT4ServerAPI.dll</HintPath>
+    </Reference>
+    <Reference Include="mt5api">
+      <HintPath>..\Input\mt5api.dll</HintPath>
+    </Reference>
+    <Reference Include="ccxt">
+      <HintPath>..\Input\ccxt.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Logging.Abstractions">
+      <HintPath>..\Input\Microsoft.Extensions.Logging.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="QuickFix">
+      <HintPath>..\Input\QuickFix.dll</HintPath>
+    </Reference>
+    <Reference Include="QuickFix.FIX44">
+      <HintPath>..\Input\QuickFix.FIX44.dll</HintPath>
+    </Reference>
+    <Reference Include="Activ.ContentGatewayApi">
+      <HintPath>..\Input\Activ.ContentGatewayApi.dll</HintPath>
+    </Reference>
+    <Reference Include="Activ.Middleware">
+      <HintPath>..\Input\Activ.Middleware.dll</HintPath>
+    </Reference>
+    <Reference Include="BJFConnector">
+      <HintPath>..\Input\BJFConnector.dll</HintPath>
+    </Reference>
+    <Reference Include="QuickFix.FIX42">
+      <HintPath>..\Input\QuickFix.FIX42.dll</HintPath>
+    </Reference>
+    <Reference Include="WP.MarketDataFeed.TCP.Client">
+      <HintPath>..\Input\WP.MarketDataFeed.TCP.Client.dll</HintPath>
+    </Reference>
+    <Reference Include="WP.MarketDataFeed.Dto">
+      <HintPath>..\Input\WP.MarketDataFeed.Dto.dll</HintPath>
+    </Reference>
+    <Reference Include="LmaxClientLibrary">
+      <HintPath>..\Input\LmaxClientLibrary.dll</HintPath>
+    </Reference>
+    <Reference Include="MtApi">
+      <HintPath>..\Input\MtApi.dll</HintPath>
+    </Reference>
+    <Reference Include="MtApi5">
+      <HintPath>..\Input\MtApi5.dll</HintPath>
+    </Reference>
+    <Reference Include="rapiplus">
+      <HintPath>..\Input\rapiplus.dll</HintPath>
+    </Reference>
+    <Reference Include="Serilog.Sinks.Async">
+      <HintPath>..\Input\Serilog.Sinks.Async.dll</HintPath>
+    </Reference>
+    <Reference Include="Serilog.Sinks.File">
+      <HintPath>..\Input\Serilog.Sinks.File.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Http.Connections.Client">
+      <HintPath>..\Input\Microsoft.AspNetCore.Http.Connections.Client.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.SignalR.Client.Core">
+      <HintPath>..\Input\Microsoft.AspNetCore.SignalR.Client.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.SignalR.Protocols.Json">
+      <HintPath>..\Input\Microsoft.AspNetCore.SignalR.Protocols.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Management.Infrastructure" />
+    <Reference Include="Microsoft.AspNetCore.Http.Connections.Common">
+      <HintPath>..\Input\Microsoft.AspNetCore.Http.Connections.Common.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.SignalR.Client">
+      <HintPath>..\Input\Microsoft.AspNetCore.SignalR.Client.dll</HintPath>
+    </Reference>
+    <Reference Include="WpfScreenHelper">
+      <HintPath>..\Input\WpfScreenHelper.dll</HintPath>
+    </Reference>
+    <Reference Include="Google.Protobuf">
+      <HintPath>..\Input\Google.Protobuf.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>..\Input\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.DependencyInjection.Abstractions">
+      <HintPath>..\Input\Microsoft.Extensions.DependencyInjection.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="WP.MarketDataFeed.TCP">
+      <HintPath>..\Input\WP.MarketDataFeed.TCP.dll</HintPath>
+    </Reference>
+    <Reference Include="Duende.IdentityModel">
+      <HintPath>..\Input\Duende.IdentityModel.dll</HintPath>
+    </Reference>
+    <Reference Include="MemoryPack.Core">
+      <HintPath>..\Input\MemoryPack.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="MtClient">
+      <HintPath>..\Input\MtClient.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Management">
+      <HintPath>..\Input\System.Management.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Connections.Abstractions">
+      <HintPath>..\Input\Microsoft.AspNetCore.Connections.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Features">
+      <HintPath>..\Input\Microsoft.Extensions.Features.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Options">
+      <HintPath>..\Input\Microsoft.Extensions.Options.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.SignalR.Common">
+      <HintPath>..\Input\Microsoft.AspNetCore.SignalR.Common.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Logging">
+      <HintPath>..\Input\Microsoft.Extensions.Logging.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.DependencyInjection">
+      <HintPath>..\Input\Microsoft.Extensions.DependencyInjection.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Management.Infrastructure.Native" />
+    <Reference Include="Microsoft.Extensions.Primitives">
+      <HintPath>..\Input\Microsoft.Extensions.Primitives.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+</Project>

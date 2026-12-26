@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UserControl x:Class="Sam.Controls.DiagnosticsGrid" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:helpers="clr-namespace:Sam.Helpers" xmlns:controls="clr-namespace:Sam.Controls" x:Name="root">
+  <Grid>
+    <FrameworkElement.Resources>
+      <ResourceDictionary>
+        <controls:DiagnosticsValueConverter x:Key="dvc" />
+      </ResourceDictionary>
+    </FrameworkElement.Resources>
+    <ItemsControl Background="{StaticResource cwWindowTitleBackground}" ItemsSource="{Binding ElementName=root, Path=Values}">
+      <ItemsControl.ItemsPanel>
+        <ItemsPanelTemplate>
+          <Grid Margin="10" helpers:GridHelpers.RowCount="{Binding ElementName=root, Path=RowsCount}" helpers:GridHelpers.ColumnCount="{Binding ElementName=root, Path=ColumnsCount}" />
+        </ItemsPanelTemplate>
+      </ItemsControl.ItemsPanel>
+      <ItemsControl.ItemTemplate>
+        <DataTemplate>
+          <TextBlock Padding="3" Style="{StaticResource LightTextBlock}" FontSize="14" Foreground="{Binding Foreground}" FontWeight="{Binding Weight}">
+            <TextBlock.Text>
+              <MultiBinding Converter="{StaticResource dvc}">
+                <Binding Path="Value" Mode="OneWay" />
+                <Binding Path="Format" Mode="OneWay" />
+              </MultiBinding>
+            </TextBlock.Text>
+          </TextBlock>
+        </DataTemplate>
+      </ItemsControl.ItemTemplate>
+      <ItemsControl.ItemContainerStyle>
+        <Style>
+          <Setter Property="Grid.Row" Value="{Binding Path=Row}" />
+          <Setter Property="Grid.Column" Value="{Binding Path=Column}" />
+        </Style>
+      </ItemsControl.ItemContainerStyle>
+    </ItemsControl>
+  </Grid>
+</UserControl>

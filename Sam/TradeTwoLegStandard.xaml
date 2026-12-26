@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UserControl x:Class="Sam.TradeTwoLegStandard" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:local="clr-namespace:Sam" xmlns:controls="clr-namespace:Sam.Controls" xmlns:pg="clr-namespace:Westernpips.WPF.PropertyGrid;assembly=Westernpips.WPF">
+  <Grid Background="{StaticResource cwWindowTitleBackground}">
+    <FrameworkElement.Resources>
+      <ResourceDictionary>
+        <ResourceDictionary.MergedDictionaries>
+          <ResourceDictionary Source="/Sam;component/CustomStyles/ListBoxStyles.xaml" />
+          <ResourceDictionary Source="/Sam;component/CustomStyles/TextBoxStyles.xaml" />
+          <ResourceDictionary Source="/Sam;component/CustomStyles/GroupBoxStyles.xaml" />
+          <ResourceDictionary Source="/Sam;component/CustomStyles/ComboBoxStyles.xaml" />
+          <ResourceDictionary Source="/Sam;component/CustomStyles/CheckBoxStyles.xaml" />
+          <ResourceDictionary Source="/Sam;component/CustomStyles/ScrollBarStyles.xaml" />
+          <ResourceDictionary Source="/Sam;component/CustomStyles/TabControlStyles.xaml" />
+        </ResourceDictionary.MergedDictionaries>
+        <Style x:Key="{x:Type TextBox}" TargetType="{x:Type TextBox}" BasedOn="{StaticResource LightTextBox}" />
+        <Style x:Key="{x:Type TextBlock}" TargetType="{x:Type TextBlock}" BasedOn="{StaticResource LightTextBlock}" />
+        <Style x:Key="{x:Type controls:IntegerTextBox}" TargetType="{x:Type controls:IntegerTextBox}" BasedOn="{StaticResource LightTextBox}" />
+        <Style x:Key="{x:Type controls:DoubleTextBox}" TargetType="{x:Type controls:DoubleTextBox}" BasedOn="{StaticResource LightTextBox}" />
+        <Style x:Key="{x:Type controls:DecimalTextBox}" TargetType="{x:Type controls:DecimalTextBox}" BasedOn="{StaticResource LightTextBox}" />
+        <Style x:Key="{x:Type ComboBox}" TargetType="{x:Type ComboBox}" BasedOn="{StaticResource LightComboBox}" />
+        <Style x:Key="{x:Type ScrollBar}" TargetType="{x:Type ScrollBar}" BasedOn="{StaticResource LightScrollBar}" />
+        <Style x:Key="{x:Type CheckBox}" TargetType="{x:Type CheckBox}" BasedOn="{StaticResource LightCheckBox}" />
+      </ResourceDictionary>
+    </FrameworkElement.Resources>
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="3*" />
+      <ColumnDefinition Width="8*" />
+    </Grid.ColumnDefinitions>
+    <GroupBox Header="CONTROL" Grid.Row="0" Grid.Column="0" Margin="5" Style="{StaticResource myLeftGroupBox}" Background="{StaticResource cwTabStripBackground}">
+      <Grid Background="{StaticResource cwGrayBackground}">
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="Auto" />
+          <RowDefinition />
+        </Grid.RowDefinitions>
+        <StackPanel Grid.Row="0" Margin="3" Orientation="Horizontal" Background="{StaticResource cwGrayBackground}">
+          <Button Name="buStart" Style="{StaticResource myStartButton}" IsEnabled="{Binding Started, Converter={StaticResource bToBi}}" Click="BuStart_Click" />
+          <Button Name="buStop" Style="{StaticResource myStopButton}" IsEnabled="{Binding Started}" Click="BuStop_Click" />
+        </StackPanel>
+        <Button Name="buClone" Style="{StaticResource myCloneButton}" Click="BuClone_Click" />
+        <Rectangle Fill="{StaticResource cwTabStripBackground}" Height="1" VerticalAlignment="Bottom" />
+        <Grid Row="1" Margin="3" IsEnabled="{Binding GroupControlEditable}">
+          <StackPanel Orientation="Vertical">
+            <GroupBox Style="{StaticResource LightGroupBox}" Padding="5,0,5,10">
+              <HeaderedContentControl.Header>
+                <StackPanel Orientation="Horizontal">
+                  <TextBlock Margin="3">Providers</TextBlock>
+                  <Button Name="buAddProvider" Style="{StaticResource myAddProviderButton}" Click="BuAddProvider_Click" />
+                </StackPanel>
+              </HeaderedContentControl.Header>
+              <ItemsControl ItemsSource="{Binding Providers}">
+                <ItemsControl.ItemsPanel>
+                  <ItemsPanelTemplate>
+                    <StackPanel />
+                  </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate>
+                    <local:ProviderDescription ShowInternalProviders="False" IsSlowProvider="True" MarketOrdersOnly="True" />
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </GroupBox>
+          </StackPanel>
+        </Grid>
+        <Grid Row="2" Margin="3">
+          <GroupBox Header="Control" Style="{StaticResource LightGroupBox}" Padding="5">
+            <pg:PropertyGrid WindowChrome.IsHitTestVisibleInChrome="True" ExpanderFill="#FFFFFFFF" StackLayout="False" WidthOfNameColumn="120" WidthOfChildrenPadding="10" TextBlockStyle="{StaticResource LightTextBlock}" TextBoxStyle="{StaticResource LightTextBox}" ComboBoxStyle="{StaticResource LightComboBox}" CheckBoxStyle="{StaticResource LightCheckBox}" EditorButtonStyle="{StaticResource myBlueButton}" IsEnabled="{Binding GroupControlEditable}" Source="{Binding Path=AlgoControl}" />
+          </GroupBox>
+        </Grid>
+        <Grid Row="3" Margin="3">
+          <local:AlgoTradeControl x:Name="atc" />
+        </Grid>
+        <Grid Row="4" Margin="3">
+          <GroupBox Style="{StaticResource LightGroupBox}" Padding="5">
+            <HeaderedContentControl.Header>
+              <StackPanel Orientation="Horizontal">
+                <TextBlock Margin="3">Algorithm Settings</TextBlock>
+                <Button Name="buLoad" Style="{StaticResource myLoadButton}" Margin="0" IsEnabled="{Binding GroupControlEditable}" Click="BuLoad_Click" />
+                <Button Name="buSave" Style="{StaticResource mySaveButton}" Margin="0" Click="BuSave_Click" />
+              </StackPanel>
+            </HeaderedContentControl.Header>
+            <ScrollViewer VerticalScrollBarVisibility="Auto" Background="{StaticResource cwGrayBackground}" HorizontalScrollBarVisibility="Disabled">
+              <pg:PropertyGrid WindowChrome.IsHitTestVisibleInChrome="True" ExpanderFill="#FFFFFFFF" StackLayout="False" WidthOfNameColumn="120" WidthOfChildrenPadding="10" TextBlockStyle="{StaticResource LightTextBlock}" TextBoxStyle="{StaticResource LightTextBox}" ComboBoxStyle="{StaticResource LightComboBox}" CheckBoxStyle="{StaticResource LightCheckBox}" EditorButtonStyle="{StaticResource myBlueButton}" Source="{Binding Path=AlgoTwoLegStandard}" IsEnabled="{Binding GroupControlEditable}" />
+            </ScrollViewer>
+          </GroupBox>
+        </Grid>
+      </Grid>
+    </GroupBox>
+    <GroupBox Header="VISUALISATION" Grid.Row="0" Grid.Column="1" Margin="5" Style="{StaticResource myLeftGroupBox}" Background="#ef8c07">
+      <local:TradeVisualizer x:Name="visual" />
+    </GroupBox>
+  </Grid>
+</UserControl>

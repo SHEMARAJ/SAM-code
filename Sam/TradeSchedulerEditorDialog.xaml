@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window x:Class="Sam.TradeSchedulerEditorDialog" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:cs="clr-namespace:Sam.CustomStyles" xmlns:controls="clr-namespace:Sam.Controls" xmlns:local="clr-namespace:Sam" xmlns:cult="clr-namespace:Westernpips.WPF.Cultures;assembly=Westernpips.WPF" xmlns:models="clr-namespace:Sam.Models" xmlns:sys="clr-namespace:System;assembly=mscorlib" cs:CustomWindowSettings.UseTitleColor="True" cs:CustomWindowSettings.TitleColor="#bfd730" Height="300" Width="480" WindowStartupLocation="CenterOwner" Style="{StaticResource cwWindowStyle}" ResizeMode="NoResize" Foreground="#FFFFFFFF" Title="STRATEGY SCHEDULER" cs:CustomWindowSettings.AllowMaximize="False" cs:CustomWindowSettings.AllowMinimize="True" cs:CustomWindowSettings.AllowResize="False" cs:CustomWindowSettings.StandardCaption="True" cs:CustomWindowSettings.StandardIcon="True" cs:CustomWindowSettings.TitleHeight="38" FontSize="14" Icon="/Sam;component/Resources/Images/AppIcon.ico" Loaded="Window_Loaded">
+  <Grid Background="{StaticResource cwWindowTitleBackground}">
+    <FrameworkElement.Resources>
+      <ResourceDictionary>
+        <ResourceDictionary.MergedDictionaries>
+          <ResourceDictionary Source="/Sam;component/CustomStyles/GroupBoxStyles.xaml" />
+          <ResourceDictionary Source="/Sam;component/CustomStyles/TextBoxStyles.xaml" />
+          <ResourceDictionary Source="/Sam;component/CustomStyles/CheckBoxStyles.xaml" />
+          <ResourceDictionary Source="/Sam;component/CustomStyles/ButtonStyles.xaml" />
+          <ResourceDictionary Source="/Sam;component/CustomStyles/DataGridStyles.xaml" />
+          <ResourceDictionary Source="/Sam;component/CustomStyles/ComboBoxStyles.xaml" />
+        </ResourceDictionary.MergedDictionaries>
+        <Style x:Key="{x:Type TextBox}" TargetType="{x:Type TextBox}" BasedOn="{StaticResource EditorTextBox}" />
+        <Style x:Key="{x:Type CheckBox}" TargetType="{x:Type CheckBox}" BasedOn="{StaticResource StandardCheckBox}" />
+        <Style x:Key="{x:Type controls:IntegerTextBox}" TargetType="{x:Type controls:IntegerTextBox}" BasedOn="{StaticResource EditorTextBox}" />
+        <Style x:Key="{x:Type Button}" TargetType="{x:Type Button}" BasedOn="{StaticResource myGreenThinButton}" />
+        <Style x:Key="{x:Type GroupBox}" TargetType="{x:Type GroupBox}" BasedOn="{StaticResource StandardGroupBox}" />
+        <Style x:Key="{x:Type ComboBox}" TargetType="{x:Type ComboBox}" BasedOn="{StaticResource LightComboBox}" />
+      </ResourceDictionary>
+    </FrameworkElement.Resources>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="48" />
+    </Grid.RowDefinitions>
+    <CheckBox Name="cbEnabled" Margin="5" Checked="Enabled_Checked" Unchecked="Enabled_Unchecked">Scheduler enabled</CheckBox>
+    <DataGrid Name="dgSchedulers" Style="{StaticResource LightDataGrid}" CanUserSortColumns="False" Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="True" CanUserReorderColumns="False" CanUserResizeRows="False" SelectionMode="Single" SelectionUnit="FullRow" Background="#FFFFFFFF" Margin="5,0">
+      <DataGrid.Columns>
+        <DataGridTextColumn Header="Scheduler" Foreground="#006dc5" Binding="{Binding Name}" />
+        <DataGridTextColumn Header="Action" Foreground="#006dc5" Binding="{Binding CurrentAction}" />
+        <DataGridTextColumn Header="State" Foreground="#006dc5" Binding="{Binding StrategyState}" />
+      </DataGrid.Columns>
+    </DataGrid>
+    <CheckBox Name="cbAutostart" Margin="5" Grid.Row="2">Autostart</CheckBox>
+    <StackPanel Orientation="Horizontal" Grid.Row="4" VerticalAlignment="Center" HorizontalAlignment="Center">
+      <Button Name="buAccept" Style="{StaticResource myBlueButton}" MinWidth="80" IsDefault="True" Content="{DynamicResource locDlgAccept}" Click="BuAccept_Click" />
+      <Button Name="buCancel" Style="{StaticResource myRedButton}" MinWidth="80" Margin="5,0,0,0" IsCancel="True" Content="{DynamicResource locDlgCancel}" Click="BuCancel_Click" />
+    </StackPanel>
+  </Grid>
+</Window>

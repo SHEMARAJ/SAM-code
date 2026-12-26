@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UserControl x:Class="Sam.ConnectorsControl" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:Sam="clr-namespace:Sam;assembly=Sam" Loaded="UserControl_Loaded">
+  <Grid Background="#113">
+    <FrameworkElement.Resources>
+      <ResourceDictionary>
+        <ResourceDictionary.MergedDictionaries>
+          <ResourceDictionary Source="/Sam;component/CustomStyles/TabControlStyles.xaml" />
+          <ResourceDictionary Source="/Sam;component/CustomStyles/DataGridStyles.xaml" />
+          <ResourceDictionary Source="/Sam;component/CustomStyles/ScrollBarStyles.xaml" />
+          <ResourceDictionary Source="/Sam;component/CustomStyles/ComboBoxStyles.xaml" />
+        </ResourceDictionary.MergedDictionaries>
+        <Style x:Key="{x:Type ScrollBar}" TargetType="{x:Type ScrollBar}" BasedOn="{StaticResource LightScrollBar}" />
+      </ResourceDictionary>
+    </FrameworkElement.Resources>
+    <Grid Margin="0,2,0,0">
+      <DataGrid Name="dgConnections" Style="{StaticResource LightDataGrid}" CanUserSortColumns="False" Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="True" CanUserReorderColumns="False" CanUserResizeRows="False" SelectionMode="Single" SelectionUnit="FullRow">
+        <DataGrid.Columns>
+          <DataGridTemplateColumn>
+            <DataGridColumn.Header>
+              <Button Style="{StaticResource myAddProviderButton}" Click="AddNewConnector_Click" />
+            </DataGridColumn.Header>
+          </DataGridTemplateColumn>
+          <DataGridTextColumn Header="{DynamicResource locName}" Foreground="#006dc5" Binding="{Binding Name}" />
+          <DataGridTextColumn Header="Type" Foreground="#006dc5" Binding="{Binding BrokerDisplayName}" />
+          <DataGridTextColumn Header="{DynamicResource locLogin}" Foreground="#006dc5" FontWeight="Bold" Binding="{Binding Login}" />
+          <DataGridTextColumn Header="{DynamicResource locAccount}" Foreground="#006dc5" Binding="{Binding Account}" />
+          <DataGridTemplateColumn Width="*">
+            <DataGridTemplateColumn.CellTemplate>
+              <DataTemplate>
+                <StackPanel VerticalAlignment="Center" Orientation="Horizontal">
+                  <Button Style="{StaticResource myEditProviderButton}" Cursor="Hand" IsEnabled="{Binding EditorEnabled}" Click="EditConnector_Click" />
+                  <Button Style="{StaticResource myDeleteProviderButton}" Cursor="Hand" Margin="2,0,0,0" Click="DeleteConnector_Click" />
+                  <Button Style="{StaticResource myTradeButton}" Cursor="Hand" Margin="2,0,0,0" ToolTip="Trades Discovery" Visibility="{Binding TradesDiscoveryEnabled, Converter={StaticResource bToV}}" Click="DiscoveryConnector_Click" />
+                </StackPanel>
+              </DataTemplate>
+            </DataGridTemplateColumn.CellTemplate>
+          </DataGridTemplateColumn>
+        </DataGrid.Columns>
+      </DataGrid>
+      <StackPanel Orientation="Horizontal" VerticalAlignment="Top" HorizontalAlignment="Right" Margin="5" MaxHeight="22" MinHeight="22">
+        <TextBlock Foreground="#FFF0F8FF" VerticalAlignment="Center">Name:</TextBlock>
+        <TextBox Name="tbNameFilter" MinWidth="80" Margin="3,0,0,0" VerticalAlignment="Center" />
+        <TextBlock Foreground="#FFF0F8FF" Margin="3,0,0,0" VerticalAlignment="Center">Type:</TextBlock>
+        <TextBox Name="tbTypeFilter" MinWidth="80" Margin="3,0,0,0" VerticalAlignment="Center" />
+        <Button Name="buApplyFilters" Style="{StaticResource myBlueButton2}" Margin="3,0,0,0" VerticalAlignment="Center" Click="ApplyFilters_Click">APPLY FILTERS</Button>
+      </StackPanel>
+    </Grid>
+  </Grid>
+</UserControl>
